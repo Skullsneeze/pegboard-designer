@@ -6,6 +6,8 @@ import { compose, parseTransform, type Mesh, type Transform, type Vec3 } from '.
 export interface PlatePart {
   meshKey: string;
   transform: Transform;
+  /** Slicer settings set on this object only, such as the fit of the connectors. */
+  overrides: Record<string, string>;
 }
 
 export interface Plate {
@@ -18,6 +20,10 @@ export interface Plate {
 export interface Project {
   plates: Plate[];
   loadMesh(meshKey: string): Promise<Mesh>;
+  /** The Bambu Studio version that wrote the file, e.g. "BambuStudio-02.05.00.66". */
+  application: string;
+  /** The print profile as stored in the file. */
+  loadSettings(): Promise<Record<string, unknown>>;
 }
 
 /** An object in a plain 3MF, with a transform for each copy. */
@@ -79,22 +85,43 @@ function parseMesh(node: Xml): Mesh {
 
 async function openZip(data: ArrayBuffer | Uint8Array) {
   const zip = await JSZip.loadAsync(data);
-  return async (path: string): Promise<Xml> => {
+  const readXml = async (path: string): Promise<Xml> => {
     const file = zip.file(path.replace(/^\//, ''));
     if (!file) throw new Error(`Missing ${path} in 3MF`);
     return parser.parse(await file.async('string')) as Xml;
   };
+  const readText = async (path: string): Promise<string> => {
+    const file = zip.file(path);
+    if (!file) throw new Error(`Missing ${path} in 3MF`);
+    return file.async('string');
+  };
+  return { readXml, readText };
 }
 
 /** Reads a Bambu Studio project. Works in both Node and the browser. */
 export async function readProject(data: ArrayBuffer | Uint8Array): Promise<Project> {
-  const readXml = await openZip(data);
+  const { readXml, readText } = await openZip(data);
   const model = await readXml('3D/3dmodel.model');
   const settings = await readXml('Metadata/model_settings.config');
   const objects = new Map(
     children(model, 'model', 'resources', 'object').map((o) => [attr(o, 'id'), o]),
   );
   const items = children(model, 'model', 'build', 'item');
+
+  const overrides = new Map(
+    children(settings, 'config', 'object').map((object) => [
+      attr(object, 'id'),
+      Object.fromEntries(
+        children(object, 'metadata').flatMap((m): [string, string][] => {
+          const key = optionalAttr(m, 'key');
+          return !key || key === 'name' || key === 'extruder' ? [] : [[key, attr(m, 'value')]];
+        }),
+      ),
+    ]),
+  );
+  const application = children(model, 'model', 'metadata').find(
+    (m) => m['@name'] === 'Application',
+  );
 
   const meshCache = new Map<string, Mesh>();
   const loadMesh = async (key: string): Promise<Mesh> => {
@@ -125,6 +152,7 @@ export async function readProject(data: ArrayBuffer | Uint8Array): Promise<Proje
         parts.push({
           meshKey: `${attr(component, 'path')}#${attr(component, 'objectid')}`,
           transform: compose(parseTransform(optionalAttr(component, 'transform')), itemTransform),
+          overrides: overrides.get(objectId ?? '') ?? {},
         });
       }
     }
@@ -134,12 +162,18 @@ export async function readProject(data: ArrayBuffer | Uint8Array): Promise<Proje
       parts,
     });
   }
-  return { plates, loadMesh };
+  return {
+    plates,
+    loadMesh,
+    application: String(application?.['#text'] ?? ''),
+    loadSettings: async () =>
+      JSON.parse(await readText('Metadata/project_settings.config')) as Record<string, unknown>,
+  };
 }
 
 /** Reads a plain 3MF with its meshes in the main model, such as our own export. */
 export async function readCore3mf(data: ArrayBuffer | Uint8Array): Promise<CoreObject[]> {
-  const readXml = await openZip(data);
+  const { readXml } = await openZip(data);
   const model = await readXml('3D/3dmodel.model');
   const items = children(model, 'model', 'build', 'item');
   return children(model, 'model', 'resources', 'object').map((object) => {

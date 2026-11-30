@@ -12,8 +12,14 @@ export function matchSource(project: Project, catalogue: CataloguePart[]): strin
   return null;
 }
 
-/** The mesh of one catalogue part as it should be printed, resting on Z = 0. */
-export async function loadPartMesh(project: Project, part: CataloguePart): Promise<Mesh> {
+export interface SourcePart {
+  /** As it should be printed, resting on Z = 0. */
+  mesh: Mesh;
+  overrides: Record<string, string>;
+}
+
+/** One catalogue part, taken from its original file. */
+export async function loadPart(project: Project, part: CataloguePart): Promise<SourcePart> {
   const plate = project.plates.find((p) => p.id === part.plate);
   const mirrored = part.variant === '2';
   const source = plate?.parts.find((p) => determinant(p.transform) < 0 === mirrored);
@@ -24,5 +30,5 @@ export async function loadPartMesh(project: Project, part: CataloguePart): Promi
     throw new Error(
       `${part.id} differs from the catalogue. Is ${part.sourceFile} a different version?`,
     );
-  return mesh;
+  return { mesh, overrides: source.overrides };
 }

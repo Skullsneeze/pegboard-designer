@@ -9,8 +9,9 @@ import {
   type Transform,
   type Vec3,
 } from './geometry';
-import { readCore3mf } from './parse';
+import { readCore3mf, readProject } from './parse';
 import { write3mf } from './write';
+import { writeBambu } from './write-bambu';
 
 /** A right-angled wedge: no symmetry, so mirroring shows. */
 const wedge: Mesh = {
@@ -48,12 +49,12 @@ it('bakes a mirrored mesh into a normal solid on the bed', () => {
 
 it('round-trips through a file', async () => {
   const copies = [
-    { x: 10, y: 20 },
-    { x: -1.5, y: 0 },
+    { x: 10, y: 20, bed: 0 },
+    { x: -1.5, y: 0, bed: 1 },
   ];
   const data = await write3mf({
     title: 'A & B',
-    objects: [{ name: 'A <1>', mesh: wedge, copies }],
+    objects: [{ name: 'A <1>', mesh: wedge, copies, overrides: {} }],
   });
   const [object] = await readCore3mf(data);
   expect(object!.name).toBe('A <1>');
@@ -62,6 +63,47 @@ it('round-trips through a file', async () => {
     [10, 20, 0],
     [-1.5, 0, 0],
   ]);
+});
+
+it('round-trips a Bambu Studio project', async () => {
+  const data = await writeBambu({
+    title: 'A & B',
+    objects: [
+      {
+        name: 'A wedge',
+        mesh: wedge,
+        copies: [
+          { x: 10, y: 20, bed: 1 },
+          { x: 30, y: 40, bed: 0 },
+        ],
+        overrides: { xy_hole_compensation: '0.1' },
+      },
+      { name: 'B wedge', mesh: wedge, copies: [{ x: 1, y: 2, bed: 1 }], overrides: {} },
+    ],
+    application: 'BambuStudio-02.05.00.66',
+    settings: { layer_height: '0.24', wipe_tower_x: ['15', '165', '165'] },
+    plateNames: ['A & x1', 'A x1, B x1'],
+  });
+  const project = await readProject(data);
+  expect(project.application).toBe('BambuStudio-02.05.00.66');
+  expect(project.plates.map((p) => p.name)).toEqual(['A & x1', 'A x1, B x1']);
+  const at = project.plates.map((p) => p.parts.map((q) => [q.transform[9], q.transform[10]]));
+  expect(at).toEqual([
+    [[30, 40]],
+    [
+      [10, 20],
+      [1, 2],
+    ],
+  ]);
+  expect(project.plates[1]!.parts.map((p) => p.overrides)).toEqual([
+    { xy_hole_compensation: '0.1' },
+    {},
+  ]);
+  expect(await project.loadMesh(project.plates[0]!.parts[0]!.meshKey)).toEqual(wedge);
+  expect(await project.loadSettings()).toEqual({
+    layer_height: '0.24',
+    wipe_tower_x: ['15', '15'],
+  });
 });
 
 describe('arrange', () => {

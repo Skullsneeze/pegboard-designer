@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
 import { catalogue } from '../../catalogue';
 import type { Bom } from '../../engine';
+import type { ExportFormat, ExportResult } from '../../threemf/export';
 import type { Project } from '../../threemf/parse';
 import { download } from '../download';
 
@@ -11,6 +12,7 @@ const files = [...new Set(catalogue.map((p) => p.sourceFile))].sort();
 const projects = shallowRef<ReadonlyMap<string, Project>>(new Map());
 const busy = ref('');
 const message = ref('');
+const format = ref<ExportFormat>('bambu');
 const dragging = ref(false);
 const input = ref<HTMLInputElement>();
 
@@ -47,15 +49,31 @@ async function add(list: FileList | null | undefined) {
   message.value = problems.join(' ');
 }
 
+function savedMessage({ beds, printer, lostSettings }: ExportResult): string {
+  if (format.value === 'bambu')
+    return `Saved with ${beds} plates. It uses the original print profile${printer ? ` for the ${printer}` : ''}; choose your own printer in Bambu Studio if it's different, and arrange the parts again if your bed is smaller.`;
+  const base = `Saved. The parts are spread over ${beds} areas of 256 × 256 mm; arrange them in your slicer.`;
+  if (!lostSettings.length) return base;
+  const groups = new Map<string, string[]>();
+  for (const { code, overrides } of lostSettings) {
+    const text = Object.entries(overrides)
+      .map(([key, value]) => `${key.replaceAll('_', ' ')} ${value}`)
+      .join(', ');
+    groups.set(text, [...(groups.get(text) ?? []), code]);
+  }
+  const todo = [...groups].map(([text, codes]) => `${codes.join(', ')}: ${text}`).join('; ');
+  return `${base} A standard 3MF can't hold the author's fit settings. Set these in your slicer, or the parts will be too tight: ${todo} (mm).`;
+}
+
 async function save() {
   message.value = '';
   busy.value = 'Building the 3MF…';
   try {
     const { exportBom } = await import('../../threemf/export');
-    const { data, beds } = await exportBom(props.bom, props.title, projects.value);
+    const result = await exportBom(props.bom, props.title, projects.value, format.value);
     const size = props.title.match(/\d+/g)?.join('x') ?? '';
-    download(`pegboard-${size}.3mf`, data, 'model/3mf');
-    message.value = `Saved. The parts are spread over ${beds} areas of 256 × 256 mm; arrange them in your slicer before printing.`;
+    download(`pegboard-${size}.3mf`, result.data, 'model/3mf');
+    message.value = savedMessage(result);
   } catch (error) {
     message.value = (error as Error).message;
   }
@@ -108,6 +126,13 @@ onBeforeUnmount(() => {
         <span class="status">{{ status(file) }}</span>
       </li>
     </ul>
+    <label class="format">
+      Format
+      <select v-model="format">
+        <option value="bambu">Bambu Studio project</option>
+        <option value="standard">Standard 3MF, any slicer</option>
+      </select>
+    </label>
     <p class="actions">
       <button type="button" :disabled="!!busy" @click="input?.click()">Add 3MF files</button>
       <button type="button" class="primary" :disabled="!!busy || missing.length > 0" @click="save">
@@ -149,6 +174,14 @@ li {
 .added .status {
   color: var(--accent);
   font-weight: 600;
+}
+.format {
+  display: grid;
+  gap: 3px;
+  font-weight: 600;
+}
+.format select {
+  font-weight: 400;
 }
 .actions {
   display: flex;

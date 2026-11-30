@@ -29,6 +29,7 @@ Put these three Bambu Studio project files (each a zip) in `source-3mf/`:
 - Some objects are assemblies (named "Montaż") with several parts, e.g. the connector plate and the spacer plates.
 - In mesh space the boards are **X × Y(thickness 5.2) × Z**. Project onto the **XZ plane** to get the 2D outline. Connectors are 20 × 3.5 × 20.
 - All field and edge parts are 5.25 mm thick.
+- Connectors and spacers carry per-object slicer settings (`xy_contour_compensation` −0.05, `xy_hole_compensation` 0.1). The meshes have no clearance, so these make them fit. A plain 3MF cannot hold them.
 
 ## 2. Domain model (in brief)
 

@@ -13,6 +13,7 @@ import {
   type Layout,
   type Preference,
 } from '../engine';
+import { arrangeBom } from '../threemf/arrange';
 import { ownerGrid } from '../engine/score';
 
 const USAGE = `Usage: pnpm layout <width>x<height> [options]   (mm)
@@ -109,7 +110,7 @@ try {
     })),
   );
   console.log(
-    `${bom.boardParts} board parts, ${bom.connectors} connectors, ${bom.spacers} spacers, ${bom.plates} plates`,
+    `${bom.boardParts} board parts, ${bom.connectors} connectors, ${bom.spacers} spacers, ${bom.plates} plates from the original files, ${arrangeBom(bom).beds} in one print file`,
   );
   console.log(
     `Estimate: ${Math.round(bom.estimatedGrams)} g, ${Math.round(bom.estimatedHours)} h (rough)`,

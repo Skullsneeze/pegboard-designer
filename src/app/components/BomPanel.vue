@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { bomToCsv, bomToMarkdown, type Bom, type BomLine } from '../../engine';
+import { arrangeBom } from '../../threemf/arrange';
 import { download } from '../download';
 
 const props = defineProps<{ bom: Bom; codes: Map<string, string>; title: string }>();
+
+const packedPlates = computed(() => arrangeBom(props.bom).beds);
 
 const groups = computed(() => {
   const byFile = new Map<string, BomLine[]>();
@@ -32,9 +35,18 @@ const csv = () => download('pegboard-parts.csv', bomToCsv(props.bom), 'text/csv'
 <template>
   <h2>Parts list</h2>
   <p class="totals">
-    <strong>{{ bom.plates }}</strong> plates to print: {{ bom.boardParts }} board parts,
-    {{ bom.connectors }} connectors, {{ bom.spacers }} spacers
+    {{ bom.boardParts }} board parts, {{ bom.connectors }} connectors, {{ bom.spacers }} spacers
   </p>
+  <dl>
+    <div>
+      <dt>Plates in one print file</dt>
+      <dd>{{ packedPlates }}</dd>
+    </div>
+    <div>
+      <dt>Plates from the original files</dt>
+      <dd>{{ bom.plates }}</dd>
+    </div>
+  </dl>
   <p class="muted">
     Roughly {{ Math.round(bom.estimatedGrams) }} g of filament and
     {{ Math.round(bom.estimatedHours) }} hours of printing (estimate).
@@ -78,6 +90,19 @@ const csv = () => download('pegboard-parts.csv', bomToCsv(props.bom), 'text/csv'
 <style scoped>
 .totals {
   margin-top: 4px;
+}
+dl {
+  margin: 8px 0;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 6px 2px 0;
+}
+dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .actions {
   display: flex;

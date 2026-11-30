@@ -7,11 +7,11 @@ export interface EstimateOptions {
   hoursPerGram: number;
 }
 
-/** Fitted to Bambu Studio slices of 1000 × 680 mm boards (P2S, PETG, 0.24 mm, 2 walls, 15%). */
+/** Fitted to Bambu Studio slices of 1000 × 680 mm boards with the original profile (P2S, PETG). */
 export const DEFAULT_ESTIMATE: EstimateOptions = {
   densityGPerCm3: 1.27,
   infillFactor: 0.5,
-  hoursPerGram: 0.029,
+  hoursPerGram: 0.026,
 };
 
 export interface BomLine {
@@ -110,7 +110,7 @@ export function bomToMarkdown(bom: Bom, title: string): string {
     row(EXPORT_HEADER.map(() => '---')),
     ...exportRows(bom).map(row),
     '',
-    `${bom.boardParts} board parts, ${bom.connectors} connectors, ${bom.spacers} spacers. ${bom.plates} plates to print in total; parts that share a plate are counted once.`,
+    `${bom.boardParts} board parts, ${bom.connectors} connectors, ${bom.spacers} spacers. ${bom.plates} plates when printed from the original files; parts that share a plate are counted once.`,
     '',
   ].join('\n');
 }

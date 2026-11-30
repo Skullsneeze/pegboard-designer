@@ -1,3 +1,5 @@
+import type { Bom } from '../engine/bom';
+
 /** Usable square of a 256 mm bed, leaving a small margin for skirts. */
 export const BED_MM = 256;
 const USABLE_MM = 250;
@@ -51,11 +53,23 @@ export function arrange(items: ArrangeItem[]): { placements: Placement[]; beds: 
 
   const beds = bedDepth.length;
   const columns = Math.ceil(Math.sqrt(beds));
-  const margin = (BED_MM - USABLE_MM) / 2;
+  const usedWidth = bedDepth.map((_, bed) =>
+    Math.max(...rows.filter((r) => r.bed === bed).map((r) => r.used - GAP_MM)),
+  );
+  // Centre what's on each bed.
   const placements = local.map((p) => ({
     ...p,
-    x: margin + p.x + (p.bed % columns) * BED_PITCH_MM,
-    y: margin + p.y - Math.floor(p.bed / columns) * BED_PITCH_MM,
+    x: p.x + (BED_MM - usedWidth[p.bed]!) / 2 + (p.bed % columns) * BED_PITCH_MM,
+    y:
+      p.y + (BED_MM - (bedDepth[p.bed]! - GAP_MM)) / 2 - Math.floor(p.bed / columns) * BED_PITCH_MM,
   }));
   return { placements, beds };
 }
+
+/** Where every part in a parts list goes. Parts are printed in their board orientation. */
+export const arrangeBom = (bom: Bom) =>
+  arrange(
+    bom.lines.flatMap(({ part, qty }) =>
+      Array.from({ length: qty }, () => ({ key: part.id, width: part.wMm, depth: part.hMm })),
+    ),
+  );
