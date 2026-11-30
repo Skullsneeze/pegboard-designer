@@ -4,7 +4,7 @@ import { identifyPlate, type PlateIdentity } from '../src/catalogue/identify';
 import { detectNotches } from '../src/catalogue/notches';
 import type { CataloguePart, Notch, PartSet, PartVariant } from '../src/engine/types';
 import { bounds, determinant, isWatertight, volume } from '../src/threemf/geometry';
-import { readProject, type Plate, type PlatePart } from '../src/threemf/parse';
+import { readProject, type Plate, type PlatePart, type Project } from '../src/threemf/parse';
 
 const G = 40;
 const BOARD_THICKNESS_MM = 5.25;
@@ -18,7 +18,8 @@ const SOURCES: { set: PartSet; prefix: string; file: string }[] = [
   { set: 'mounting', prefix: 'mnt', file: 'SKADIS_modular_board_3.0_mounting.3mf' },
 ];
 
-export const hasSources = () => SOURCES.every((s) => existsSync(path(`source-3mf/${s.file}`)));
+export const sourcePaths = () => SOURCES.map((s) => path(`source-3mf/${s.file}`));
+export const hasSources = () => sourcePaths().every((p) => existsSync(p));
 
 const round = (n: number, digits: number) => Number(n.toFixed(digits));
 const near = (a: number, b: number) => Math.abs(a - b) <= TOLERANCE_MM;
@@ -35,20 +36,22 @@ function partId(prefix: string, { role, wMm, hMm }: PlateIdentity, variant?: Par
   return `${prefix}-${role}${size}${variant ? `-${variant}` : ''}`;
 }
 
-function buildPart(
+async function buildPart(
   source: (typeof SOURCES)[number],
+  project: Project,
   plate: Plate,
   identity: PlateIdentity,
   parts: PlatePart[],
   variant: PartVariant | undefined,
   log: (message: string) => void,
-): CataloguePart {
+): Promise<CataloguePart> {
   const id = partId(source.prefix, identity, variant);
   const [first] = parts;
   if (!first) throw new Error(`${id}: no parts`);
   if (parts.some((p) => p.meshKey !== first.meshKey)) throw new Error(`${id}: mixed meshes`);
 
-  const { mesh, transform } = first;
+  const { transform } = first;
+  const mesh = await project.loadMesh(first.meshKey);
   const det = determinant(transform);
   if (Math.abs(Math.abs(det) - 1) > 1e-4) throw new Error(`${id}: scaled transform (${det})`);
   if (!isWatertight(mesh)) log(`${id}: mesh is not watertight`);
@@ -92,8 +95,8 @@ export async function extractCatalogue(
 ): Promise<CataloguePart[]> {
   const catalogue: CataloguePart[] = [];
   for (const source of SOURCES) {
-    const plates = await readProject(readFileSync(path(`source-3mf/${source.file}`)));
-    for (const plate of plates) {
+    const project = await readProject(readFileSync(path(`source-3mf/${source.file}`)));
+    for (const plate of project.plates) {
       const identity = identifyPlate(source.set, plate.name);
       if (plate.parts.length !== identity.count)
         throw new Error(`"${plate.name}" holds ${plate.parts.length} parts`);
@@ -103,7 +106,7 @@ export async function extractCatalogue(
       const handed = identity.role === 'corner' || identity.role === 'mount-corner';
       if (!handed) {
         if (mirrored.length) throw new Error(`"${plate.name}" has unexpected mirrored parts`);
-        catalogue.push(buildPart(source, plate, identity, normal, undefined, log));
+        catalogue.push(await buildPart(source, project, plate, identity, normal, undefined, log));
         continue;
       }
       if (
@@ -111,8 +114,10 @@ export async function extractCatalogue(
         plate.parts.length !== (identity.variant === '2' ? mirrored : normal).length
       )
         throw new Error(`"${plate.name}" does not have the expected handedness`);
-      if (normal.length) catalogue.push(buildPart(source, plate, identity, normal, '1', log));
-      if (mirrored.length) catalogue.push(buildPart(source, plate, identity, mirrored, '2', log));
+      if (normal.length)
+        catalogue.push(await buildPart(source, project, plate, identity, normal, '1', log));
+      if (mirrored.length)
+        catalogue.push(await buildPart(source, project, plate, identity, mirrored, '2', log));
     }
   }
 

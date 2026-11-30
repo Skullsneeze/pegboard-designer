@@ -4,6 +4,7 @@ import { G } from '../engine';
 import BoardCanvas from './components/BoardCanvas.vue';
 import BomPanel from './components/BomPanel.vue';
 import ControlsPanel from './components/ControlsPanel.vue';
+import ExportPanel from './components/ExportPanel.vue';
 import WarningsList from './components/WarningsList.vue';
 import { download } from './download';
 import { designToJson } from './state/design';
@@ -68,6 +69,7 @@ onMounted(() => (document.title = 'SKÅDIS modular board designer'));
     </main>
     <section class="bom">
       <BomPanel :bom="bom" :codes="codes" :title="title" />
+      <ExportPanel :bom="bom" :title="title" />
     </section>
     <footer class="foot">
       For the “IKEA Skadis modular pegboard 3.0” model by AdamKozakGrafika. Not affiliated with

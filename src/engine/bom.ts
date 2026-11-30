@@ -7,11 +7,11 @@ export interface EstimateOptions {
   hoursPerGram: number;
 }
 
-/** Rough figures, not tuned against real prints yet. */
+/** Fitted to Bambu Studio slices of 1000 × 680 mm boards (P2S, PETG, 0.24 mm, 2 walls, 15%). */
 export const DEFAULT_ESTIMATE: EstimateOptions = {
   densityGPerCm3: 1.27,
-  infillFactor: 0.45,
-  hoursPerGram: 0.05,
+  infillFactor: 0.5,
+  hoursPerGram: 0.029,
 };
 
 export interface BomLine {

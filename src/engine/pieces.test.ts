@@ -67,7 +67,7 @@ it('counts shared plates once', () => {
   // Corner mounts 1, spacers 1, field 1, edges 2 + 2, connectors 1.
   expect(bom.plates).toBe(8);
   const cm3 = bom.lines.reduce((n, l) => n + (getPart(l.part.id).volumeMm3 / 1000) * l.qty, 0);
-  expect(bom.estimatedGrams).toBeCloseTo(cm3 * 1.27 * 0.45);
+  expect(bom.estimatedGrams).toBeCloseTo(cm3 * 1.27 * 0.5);
 });
 
 it('exports the parts list', () => {

@@ -67,8 +67,8 @@ function corners(mesh: Mesh, [a, b, c]: Vec3): [Vec3, Vec3, Vec3] {
   return [mesh.vertices[a]!, mesh.vertices[b]!, mesh.vertices[c]!];
 }
 
-/** Unsigned solid volume. Scale and mirroring come from |det| of the transform. */
-export function volume(mesh: Mesh, transform: Transform = IDENTITY): number {
+/** Solid volume as modelled; negative if the triangles face inwards. */
+export function signedVolume(mesh: Mesh): number {
   let six = 0;
   for (const tri of mesh.triangles) {
     const [a, b, c] = corners(mesh, tri);
@@ -77,7 +77,12 @@ export function volume(mesh: Mesh, transform: Transform = IDENTITY): number {
       a[1] * (b[0] * c[2] - b[2] * c[0]) +
       a[2] * (b[0] * c[1] - b[1] * c[0]);
   }
-  return Math.abs((six / 6) * determinant(transform));
+  return six / 6;
+}
+
+/** Solid volume after a transform, ignoring mirroring. */
+export function volume(mesh: Mesh, transform: Transform = IDENTITY): number {
+  return Math.abs(signedVolume(mesh) * determinant(transform));
 }
 
 /** True if every edge is shared by exactly two triangles (vertices already merged). */
@@ -128,4 +133,25 @@ export function isSolidAt(segments: [Point2, Point2][], [x, z]: Point2): boolean
     }
   }
   return inside;
+}
+
+/**
+ * A copy of the mesh with rotation and mirroring applied, resting on Z = 0 and centred on X and Y.
+ * Triangles are flipped when mirrored, so the result is a normal outward-facing solid.
+ */
+export function bakeMesh(mesh: Mesh, transform: Transform): Mesh {
+  const turned: Mesh = {
+    vertices: mesh.vertices.map((v) => applyTransform(transform, v)),
+    triangles:
+      determinant(transform) < 0
+        ? mesh.triangles.map(([a, b, c]): Vec3 => [a, c, b])
+        : mesh.triangles,
+  };
+  const { min, max } = bounds(turned);
+  const cx = (min[0] + max[0]) / 2;
+  const cy = (min[1] + max[1]) / 2;
+  return {
+    vertices: turned.vertices.map(([x, y, z]): Vec3 => [x - cx, y - cy, z - min[2]]),
+    triangles: turned.triangles,
+  };
 }
