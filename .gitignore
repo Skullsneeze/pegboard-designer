@@ -1,0 +1,8 @@
+node_modules/
+dist/
+source-3mf/
+*.3mf
+!tests/fixtures/**/*.3mf
+*.tsbuildinfo
+*.local
+.DS_Store

@@ -1,0 +1,6 @@
+dist/
+source-3mf/
+pnpm-lock.yaml
+implementation_plan.md
+CLAUDE.md
+src/catalogue/catalogue.json
