@@ -28,7 +28,7 @@ Put these three Bambu Studio project files (each a zip) in `source-3mf/`:
 - `3D/3dmodel.model`: top-level objects that reference meshes in `3D/Objects/object_N.model` through `<components>` (`p:path` + `objectid` + `transform`). Object ids in model_settings refer to the top-level ids, not the mesh file ids.
 - Some objects are assemblies (named "Montaż") with several parts, e.g. the connector plate and the spacer plates.
 - In mesh space the boards are **X × Y(thickness 5.2) × Z**. Project onto the **XZ plane** to get the 2D outline. Connectors are 20 × 3.5 × 20.
-- All field and edge parts are 5.2 mm thick.
+- All field and edge parts are 5.25 mm thick.
 
 ## 2. Domain model (in brief)
 
@@ -177,7 +177,7 @@ Dependencies: `vue`, `jszip`, `fast-xml-parser`, `lz-string` (URL state). Dev: `
 - Assign roles. Validate mounts: inside the board, no duplicates, role-compatible. Mid-board mounts must not be adjacent to each other (warning only).
 
 ### 2.2 Frame (`frame.ts`)
-- The 4 corners: a corner mount if that cell has a mount, otherwise a corner module (variant 1; the role of variant 2 is unknown — see §9).
+- The 4 corners: a corner mount if that cell has a mount, otherwise a corner module. Both are handed: variant 1 at top-left/bottom-right, variant 2 at top-right/bottom-left (see §9 Q3).
 - For each edge run (length = cols−2 or rows−2): mount cells split the run into segments. Split each segment into edge pieces with a **DP over lengths {6,5,4,3,2,1} cells**. The cost is the number of pieces, with a tiebreak favouring standard pieces (6, 5) and avoiding 1-cell pieces. With `prefer = 'standard-only'`, use only 5 and 6 where the length allows and fall back to mini otherwise (with a warning).
 - Optional stagger: offset the split on opposite edges so edge seams don't line up with each other.
 
@@ -295,7 +295,7 @@ Proceed with the **assumption** shown; flag it in the code with `// ASSUMPTION(Q
 |---|---|---|
 | Q1 | Permission to open-source and to bundle meshes? | Private repo; meshes never committed; local-file export mode only |
 | Q2 | Exact connector placement rule | Derived from detected notches: connector wherever ≥ 2 parts share a notch point |
-| Q3 | Difference between "corner module" and "corner module 2" | Variant 1 for all 4 outer corners (rotated); variant 2 unused until clarified (possibly inner corners) |
+| Q3 | Difference between "corner module" and "corner module 2" | **Resolved:** variant 2 is the mirror image of variant 1 (same mesh, X scale −1). Variant 1 = top-left, and bottom-right when rotated 180°; variant 2 = top-right and bottom-left. The same applies to corner mounts. Two of each per rectangle. (Which hand is which to be confirmed against a print) |
 | Q4 | Can side / top-bottom mounts replace any 40 mm edge segment? Can mid mounts go in any field cell? | Yes to both |
 | Q5 | Max span between mounts / load rating | 600 mm default for suggestions, configurable, shown as a hint only |
 | Q6 | Are edge and corner pieces orientation-specific (e.g. a top edge differs from a bottom edge, or needs rotating)? | One part per role, rotated 180° for the opposite side; the BOM counts it under one id |

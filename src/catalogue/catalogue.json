@@ -1,0 +1,4011 @@
+[
+ {
+  "id": "mini-connector",
+  "set": "mini",
+  "role": "connector",
+  "wMm": 20,
+  "hMm": 20,
+  "wCells": 0,
+  "hCells": 0,
+  "plate": 26,
+  "plateName": "connectors x25",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 25,
+  "volumeMm3": 1001.6,
+  "notches": []
+ },
+ {
+  "id": "mini-corner-1",
+  "set": "mini",
+  "role": "corner",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 25,
+  "plateName": "corner module",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 7579.4,
+  "notches": [
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   }
+  ],
+  "variant": "1"
+ },
+ {
+  "id": "mini-corner-2",
+  "set": "mini",
+  "role": "corner",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 27,
+  "plateName": "corner module 2",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 7579.4,
+  "notches": [
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   }
+  ],
+  "variant": "2"
+ },
+ {
+  "id": "mini-edge-side-40",
+  "set": "mini",
+  "role": "edge-side",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 21,
+  "plateName": "side module 40x40",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 7255.9,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "mini-edge-side-80",
+  "set": "mini",
+  "role": "edge-side",
+  "wMm": 40,
+  "hMm": 80,
+  "wCells": 1,
+  "hCells": 2,
+  "plate": 22,
+  "plateName": "side module 40x80",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 14511.8,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "mini-edge-side-120",
+  "set": "mini",
+  "role": "edge-side",
+  "wMm": 40,
+  "hMm": 120,
+  "wCells": 1,
+  "hCells": 3,
+  "plate": 23,
+  "plateName": "side module 40x120",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 21767.6,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "mini-edge-side-160",
+  "set": "mini",
+  "role": "edge-side",
+  "wMm": 40,
+  "hMm": 160,
+  "wCells": 1,
+  "hCells": 4,
+  "plate": 24,
+  "plateName": "side module 40x160",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 29023.5,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "mini-edge-tb-40",
+  "set": "mini",
+  "role": "edge-tb",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 17,
+  "plateName": "top & bottom module 40x40",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 7255.9,
+  "notches": [
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "mini-edge-tb-80",
+  "set": "mini",
+  "role": "edge-tb",
+  "wMm": 80,
+  "hMm": 40,
+  "wCells": 2,
+  "hCells": 1,
+  "plate": 18,
+  "plateName": "top & bottom module 80x40",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 14511.8,
+  "notches": [
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "mini-edge-tb-120",
+  "set": "mini",
+  "role": "edge-tb",
+  "wMm": 120,
+  "hMm": 40,
+  "wCells": 3,
+  "hCells": 1,
+  "plate": 19,
+  "plateName": "top & bottom module 120x40",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 21767.6,
+  "notches": [
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "mini-edge-tb-160",
+  "set": "mini",
+  "role": "edge-tb",
+  "wMm": 160,
+  "hMm": 40,
+  "wCells": 4,
+  "hCells": 1,
+  "plate": 20,
+  "plateName": "top & bottom module 160x40",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 29023.5,
+  "notches": [
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "mini-field-40x40",
+  "set": "mini",
+  "role": "field",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 1,
+  "plateName": "module 40x40",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 6594,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   }
+  ]
+ },
+ {
+  "id": "mini-field-40x80",
+  "set": "mini",
+  "role": "field",
+  "wMm": 40,
+  "hMm": 80,
+  "wCells": 1,
+  "hCells": 2,
+  "plate": 2,
+  "plateName": "module 40x80",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 13187.9,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   }
+  ]
+ },
+ {
+  "id": "mini-field-40x120",
+  "set": "mini",
+  "role": "field",
+  "wMm": 40,
+  "hMm": 120,
+  "wCells": 1,
+  "hCells": 3,
+  "plate": 3,
+  "plateName": "module 40x120",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 19781.9,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   }
+  ]
+ },
+ {
+  "id": "mini-field-40x160",
+  "set": "mini",
+  "role": "field",
+  "wMm": 40,
+  "hMm": 160,
+  "wCells": 1,
+  "hCells": 4,
+  "plate": 4,
+  "plateName": "module 40x160",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 26375.9,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   }
+  ]
+ },
+ {
+  "id": "mini-field-80x40",
+  "set": "mini",
+  "role": "field",
+  "wMm": 80,
+  "hMm": 40,
+  "wCells": 2,
+  "hCells": 1,
+  "plate": 5,
+  "plateName": "module 80x40",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 13187.9,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   }
+  ]
+ },
+ {
+  "id": "mini-field-80x80",
+  "set": "mini",
+  "role": "field",
+  "wMm": 80,
+  "hMm": 80,
+  "wCells": 2,
+  "hCells": 2,
+  "plate": 6,
+  "plateName": "module 80x80",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 27377.5,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   }
+  ]
+ },
+ {
+  "id": "mini-field-80x120",
+  "set": "mini",
+  "role": "field",
+  "wMm": 80,
+  "hMm": 120,
+  "wCells": 2,
+  "hCells": 3,
+  "plate": 7,
+  "plateName": "module 80x120",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 41567,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   }
+  ]
+ },
+ {
+  "id": "mini-field-80x160",
+  "set": "mini",
+  "role": "field",
+  "wMm": 80,
+  "hMm": 160,
+  "wCells": 2,
+  "hCells": 4,
+  "plate": 8,
+  "plateName": "module 80x160",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 55756.6,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   }
+  ]
+ },
+ {
+  "id": "mini-field-120x40",
+  "set": "mini",
+  "role": "field",
+  "wMm": 120,
+  "hMm": 40,
+  "wCells": 3,
+  "hCells": 1,
+  "plate": 9,
+  "plateName": "module 120x40",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 19781.9,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   }
+  ]
+ },
+ {
+  "id": "mini-field-120x80",
+  "set": "mini",
+  "role": "field",
+  "wMm": 120,
+  "hMm": 80,
+  "wCells": 3,
+  "hCells": 2,
+  "plate": 10,
+  "plateName": "module 120x80",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 41567,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   }
+  ]
+ },
+ {
+  "id": "mini-field-120x120",
+  "set": "mini",
+  "role": "field",
+  "wMm": 120,
+  "hMm": 120,
+  "wCells": 3,
+  "hCells": 3,
+  "plate": 11,
+  "plateName": "module 120x120",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 63352.2,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   }
+  ]
+ },
+ {
+  "id": "mini-field-120x160",
+  "set": "mini",
+  "role": "field",
+  "wMm": 120,
+  "hMm": 160,
+  "wCells": 3,
+  "hCells": 4,
+  "plate": 12,
+  "plateName": "module 120x160",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 85137.3,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   }
+  ]
+ },
+ {
+  "id": "mini-field-160x40",
+  "set": "mini",
+  "role": "field",
+  "wMm": 160,
+  "hMm": 40,
+  "wCells": 4,
+  "hCells": 1,
+  "plate": 13,
+  "plateName": "module 160x40",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 26375.9,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   }
+  ]
+ },
+ {
+  "id": "mini-field-160x80",
+  "set": "mini",
+  "role": "field",
+  "wMm": 160,
+  "hMm": 80,
+  "wCells": 4,
+  "hCells": 2,
+  "plate": 14,
+  "plateName": "module 160x80",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 55756.6,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   }
+  ]
+ },
+ {
+  "id": "mini-field-160x120",
+  "set": "mini",
+  "role": "field",
+  "wMm": 160,
+  "hMm": 120,
+  "wCells": 4,
+  "hCells": 3,
+  "plate": 15,
+  "plateName": "module 160x120",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 85137.3,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   }
+  ]
+ },
+ {
+  "id": "mini-field-160x160",
+  "set": "mini",
+  "role": "field",
+  "wMm": 160,
+  "hMm": 160,
+  "wCells": 4,
+  "hCells": 4,
+  "plate": 16,
+  "plateName": "module 160x160",
+  "sourceFile": "SKADIS_modular_board_3.0_mini_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 114518.1,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   }
+  ]
+ },
+ {
+  "id": "mnt-mount-corner-1",
+  "set": "mounting",
+  "role": "mount-corner",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 1,
+  "plateName": "corner mounts x4",
+  "sourceFile": "SKADIS_modular_board_3.0_mounting.3mf",
+  "perPlate": 2,
+  "volumeMm3": 7416.2,
+  "notches": [
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   }
+  ],
+  "variant": "1"
+ },
+ {
+  "id": "mnt-mount-corner-2",
+  "set": "mounting",
+  "role": "mount-corner",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 1,
+  "plateName": "corner mounts x4",
+  "sourceFile": "SKADIS_modular_board_3.0_mounting.3mf",
+  "perPlate": 2,
+  "volumeMm3": 7416.2,
+  "notches": [
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   }
+  ],
+  "variant": "2"
+ },
+ {
+  "id": "mnt-mount-mid",
+  "set": "mounting",
+  "role": "mount-mid",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 4,
+  "plateName": "mid board mount x1",
+  "sourceFile": "SKADIS_modular_board_3.0_mounting.3mf",
+  "perPlate": 1,
+  "volumeMm3": 6431.1,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   }
+  ]
+ },
+ {
+  "id": "mnt-mount-side",
+  "set": "mounting",
+  "role": "mount-side",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 2,
+  "plateName": "side mounts x2",
+  "sourceFile": "SKADIS_modular_board_3.0_mounting.3mf",
+  "perPlate": 2,
+  "volumeMm3": 7092.9,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "mnt-mount-tb",
+  "set": "mounting",
+  "role": "mount-tb",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 3,
+  "plateName": "top & bottom mounts x2",
+  "sourceFile": "SKADIS_modular_board_3.0_mounting.3mf",
+  "perPlate": 2,
+  "volumeMm3": 7092.9,
+  "notches": [
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "mnt-spacer-corner",
+  "set": "mounting",
+  "role": "spacer-corner",
+  "wMm": 37,
+  "hMm": 37,
+  "wCells": 0,
+  "hCells": 0,
+  "plate": 5,
+  "plateName": "corner module distance connector x 4",
+  "sourceFile": "SKADIS_modular_board_3.0_mounting.3mf",
+  "perPlate": 4,
+  "volumeMm3": 10159.7,
+  "notches": []
+ },
+ {
+  "id": "mnt-spacer-edge",
+  "set": "mounting",
+  "role": "spacer-edge",
+  "wMm": 37,
+  "hMm": 60,
+  "wCells": 0,
+  "hCells": 0,
+  "plate": 6,
+  "plateName": "side, top & bottom module distance connector x4",
+  "sourceFile": "SKADIS_modular_board_3.0_mounting.3mf",
+  "perPlate": 4,
+  "volumeMm3": 17819.3,
+  "notches": []
+ },
+ {
+  "id": "mnt-spacer-mid",
+  "set": "mounting",
+  "role": "spacer-mid",
+  "wMm": 60,
+  "hMm": 60,
+  "wCells": 0,
+  "hCells": 0,
+  "plate": 7,
+  "plateName": "mid board module distance connector x1",
+  "sourceFile": "SKADIS_modular_board_3.0_mounting.3mf",
+  "perPlate": 1,
+  "volumeMm3": 33138.6,
+  "notches": []
+ },
+ {
+  "id": "std-connector",
+  "set": "standard",
+  "role": "connector",
+  "wMm": 20,
+  "hMm": 20,
+  "wCells": 0,
+  "hCells": 0,
+  "plate": 25,
+  "plateName": "connectors x25",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 25,
+  "volumeMm3": 1001.6,
+  "notches": []
+ },
+ {
+  "id": "std-corner-1",
+  "set": "standard",
+  "role": "corner",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 26,
+  "plateName": "corner module",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 7579.4,
+  "notches": [
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   }
+  ],
+  "variant": "1"
+ },
+ {
+  "id": "std-corner-2",
+  "set": "standard",
+  "role": "corner",
+  "wMm": 40,
+  "hMm": 40,
+  "wCells": 1,
+  "hCells": 1,
+  "plate": 27,
+  "plateName": "corner module 2",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 7579.4,
+  "notches": [
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   }
+  ],
+  "variant": "2"
+ },
+ {
+  "id": "std-edge-side-200",
+  "set": "standard",
+  "role": "edge-side",
+  "wMm": 40,
+  "hMm": 200,
+  "wCells": 1,
+  "hCells": 5,
+  "plate": 23,
+  "plateName": "side module 40x200",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 36280.9,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "std-edge-side-240",
+  "set": "standard",
+  "role": "edge-side",
+  "wMm": 40,
+  "hMm": 240,
+  "wCells": 1,
+  "hCells": 6,
+  "plate": 24,
+  "plateName": "side module 40x240",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 43537.1,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 240
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "std-edge-tb-200",
+  "set": "standard",
+  "role": "edge-tb",
+  "wMm": 200,
+  "hMm": 40,
+  "wCells": 5,
+  "hCells": 1,
+  "plate": 21,
+  "plateName": "top & bottom module 200x40",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 36280.9,
+  "notches": [
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "std-edge-tb-240",
+  "set": "standard",
+  "role": "edge-tb",
+  "wMm": 240,
+  "hMm": 40,
+  "wCells": 6,
+  "hCells": 1,
+  "plate": 22,
+  "plateName": "top & bottom module 240x40",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 43530.5,
+  "notches": [
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 240
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   }
+  ]
+ },
+ {
+  "id": "std-field-40x200",
+  "set": "standard",
+  "role": "field",
+  "wMm": 40,
+  "hMm": 200,
+  "wCells": 1,
+  "hCells": 5,
+  "plate": 1,
+  "plateName": "module 40x200",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 32971.8,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   }
+  ]
+ },
+ {
+  "id": "std-field-40x240",
+  "set": "standard",
+  "role": "field",
+  "wMm": 40,
+  "hMm": 240,
+  "wCells": 1,
+  "hCells": 6,
+  "plate": 2,
+  "plateName": "module 40x240",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 39566.2,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 240
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 240
+   }
+  ]
+ },
+ {
+  "id": "std-field-80x200",
+  "set": "standard",
+  "role": "field",
+  "wMm": 80,
+  "hMm": 200,
+  "wCells": 2,
+  "hCells": 5,
+  "plate": 3,
+  "plateName": "module 80x200",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 69950.1,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   }
+  ]
+ },
+ {
+  "id": "std-field-80x240",
+  "set": "standard",
+  "role": "field",
+  "wMm": 80,
+  "hMm": 240,
+  "wCells": 2,
+  "hCells": 6,
+  "plate": 4,
+  "plateName": "module 80x240",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 84140.4,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 240
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 240
+   }
+  ]
+ },
+ {
+  "id": "std-field-120x200",
+  "set": "standard",
+  "role": "field",
+  "wMm": 120,
+  "hMm": 200,
+  "wCells": 3,
+  "hCells": 5,
+  "plate": 5,
+  "plateName": "module 120x200",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 106937.8,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   }
+  ]
+ },
+ {
+  "id": "std-field-120x240",
+  "set": "standard",
+  "role": "field",
+  "wMm": 120,
+  "hMm": 240,
+  "wCells": 3,
+  "hCells": 6,
+  "plate": 6,
+  "plateName": "module 120x240",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 128714.7,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 240
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 240
+   }
+  ]
+ },
+ {
+  "id": "std-field-160x200",
+  "set": "standard",
+  "role": "field",
+  "wMm": 160,
+  "hMm": 200,
+  "wCells": 4,
+  "hCells": 5,
+  "plate": 7,
+  "plateName": "module 160x200",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 143906.7,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   }
+  ]
+ },
+ {
+  "id": "std-field-160x240",
+  "set": "standard",
+  "role": "field",
+  "wMm": 160,
+  "hMm": 240,
+  "wCells": 4,
+  "hCells": 6,
+  "plate": 8,
+  "plateName": "module 160x240",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 173289,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 240
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 240
+   }
+  ]
+ },
+ {
+  "id": "std-field-200x40",
+  "set": "standard",
+  "role": "field",
+  "wMm": 200,
+  "hMm": 40,
+  "wCells": 5,
+  "hCells": 1,
+  "plate": 9,
+  "plateName": "module 200x40",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 32971.8,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   }
+  ]
+ },
+ {
+  "id": "std-field-200x80",
+  "set": "standard",
+  "role": "field",
+  "wMm": 200,
+  "hMm": 80,
+  "wCells": 5,
+  "hCells": 2,
+  "plate": 10,
+  "plateName": "module 200x80",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 69950.1,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   }
+  ]
+ },
+ {
+  "id": "std-field-200x120",
+  "set": "standard",
+  "role": "field",
+  "wMm": 200,
+  "hMm": 120,
+  "wCells": 5,
+  "hCells": 3,
+  "plate": 11,
+  "plateName": "module 200x120",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 106928.4,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   }
+  ]
+ },
+ {
+  "id": "std-field-200x160",
+  "set": "standard",
+  "role": "field",
+  "wMm": 200,
+  "hMm": 160,
+  "wCells": 5,
+  "hCells": 4,
+  "plate": 12,
+  "plateName": "module 200x160",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 143900.1,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   }
+  ]
+ },
+ {
+  "id": "std-field-200x200",
+  "set": "standard",
+  "role": "field",
+  "wMm": 200,
+  "hMm": 200,
+  "wCells": 5,
+  "hCells": 5,
+  "plate": 13,
+  "plateName": "module 200x200",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 180884.9,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   }
+  ]
+ },
+ {
+  "id": "std-field-200x240",
+  "set": "standard",
+  "role": "field",
+  "wMm": 200,
+  "hMm": 240,
+  "wCells": 5,
+  "hCells": 6,
+  "plate": 14,
+  "plateName": "module 200x240",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 217863.2,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 240
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 240
+   }
+  ]
+ },
+ {
+  "id": "std-field-240x40",
+  "set": "standard",
+  "role": "field",
+  "wMm": 240,
+  "hMm": 40,
+  "wCells": 6,
+  "hCells": 1,
+  "plate": 15,
+  "plateName": "module 240x40",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 39566.2,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "top",
+    "offsetMm": 240
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 240
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   }
+  ]
+ },
+ {
+  "id": "std-field-240x80",
+  "set": "standard",
+  "role": "field",
+  "wMm": 240,
+  "hMm": 80,
+  "wCells": 6,
+  "hCells": 2,
+  "plate": 16,
+  "plateName": "module 240x80",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 84140.4,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "top",
+    "offsetMm": 240
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 240
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   }
+  ]
+ },
+ {
+  "id": "std-field-240x120",
+  "set": "standard",
+  "role": "field",
+  "wMm": 240,
+  "hMm": 120,
+  "wCells": 6,
+  "hCells": 3,
+  "plate": 17,
+  "plateName": "module 240x120",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 128714.7,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "top",
+    "offsetMm": 240
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 240
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   }
+  ]
+ },
+ {
+  "id": "std-field-240x160",
+  "set": "standard",
+  "role": "field",
+  "wMm": 240,
+  "hMm": 160,
+  "wCells": 6,
+  "hCells": 4,
+  "plate": 18,
+  "plateName": "module 240x160",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 173289,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "top",
+    "offsetMm": 240
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 240
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   }
+  ]
+ },
+ {
+  "id": "std-field-240x200",
+  "set": "standard",
+  "role": "field",
+  "wMm": 240,
+  "hMm": 200,
+  "wCells": 6,
+  "hCells": 5,
+  "plate": 19,
+  "plateName": "module 240x200",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 217863.2,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "top",
+    "offsetMm": 240
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 240
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   }
+  ]
+ },
+ {
+  "id": "std-field-240x240",
+  "set": "standard",
+  "role": "field",
+  "wMm": 240,
+  "hMm": 240,
+  "wCells": 6,
+  "hCells": 6,
+  "plate": 20,
+  "plateName": "module 240x240",
+  "sourceFile": "SKADIS_modular_board_3.0_standard_comp.3mf",
+  "perPlate": 1,
+  "volumeMm3": 262437.5,
+  "notches": [
+   {
+    "edge": "top",
+    "offsetMm": 0
+   },
+   {
+    "edge": "top",
+    "offsetMm": 40
+   },
+   {
+    "edge": "top",
+    "offsetMm": 80
+   },
+   {
+    "edge": "top",
+    "offsetMm": 120
+   },
+   {
+    "edge": "top",
+    "offsetMm": 160
+   },
+   {
+    "edge": "top",
+    "offsetMm": 200
+   },
+   {
+    "edge": "top",
+    "offsetMm": 240
+   },
+   {
+    "edge": "right",
+    "offsetMm": 0
+   },
+   {
+    "edge": "right",
+    "offsetMm": 40
+   },
+   {
+    "edge": "right",
+    "offsetMm": 80
+   },
+   {
+    "edge": "right",
+    "offsetMm": 120
+   },
+   {
+    "edge": "right",
+    "offsetMm": 160
+   },
+   {
+    "edge": "right",
+    "offsetMm": 200
+   },
+   {
+    "edge": "right",
+    "offsetMm": 240
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 0
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 40
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 80
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 120
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 160
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 200
+   },
+   {
+    "edge": "bottom",
+    "offsetMm": 240
+   },
+   {
+    "edge": "left",
+    "offsetMm": 0
+   },
+   {
+    "edge": "left",
+    "offsetMm": 40
+   },
+   {
+    "edge": "left",
+    "offsetMm": 80
+   },
+   {
+    "edge": "left",
+    "offsetMm": 120
+   },
+   {
+    "edge": "left",
+    "offsetMm": 160
+   },
+   {
+    "edge": "left",
+    "offsetMm": 200
+   },
+   {
+    "edge": "left",
+    "offsetMm": 240
+   }
+  ]
+ }
+]

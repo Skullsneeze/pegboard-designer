@@ -1,0 +1,51 @@
+export type PartRole =
+  | 'field'
+  | 'edge-tb'
+  | 'edge-side'
+  | 'corner'
+  | 'mount-corner'
+  | 'mount-side'
+  | 'mount-tb'
+  | 'mount-mid'
+  | 'spacer-corner'
+  | 'spacer-edge'
+  | 'spacer-mid'
+  | 'connector';
+
+export type PartSet = 'standard' | 'mini' | 'mounting';
+
+export type Edge = 'top' | 'right' | 'bottom' | 'left';
+
+/**
+ * A connector pocket on a part's edge. `offsetMm` runs clockwise as seen from the front: top from
+ * its left end, right from its top end, bottom from its right end, left from its bottom end.
+ * A pocket in a part's corner is listed on both edges that meet there.
+ */
+export interface Notch {
+  edge: Edge;
+  offsetMm: number;
+}
+
+/** Handed parts: '1' is the mesh as modelled (top-left, rotated 180° bottom-right), '2' its mirror. */
+export type PartVariant = '1' | '2';
+
+export interface CataloguePart {
+  id: string;
+  set: PartSet;
+  role: PartRole;
+  /** Footprint on the board in mm, seen from the front. */
+  wMm: number;
+  hMm: number;
+  /** Cells occupied on the board; 0 for connectors and spacers. */
+  wCells: number;
+  hCells: number;
+  plate: number;
+  plateName: string;
+  sourceFile: string;
+  /** Copies of this exact part (and variant) on one plate. */
+  perPlate: number;
+  /** Solid volume of a single part. */
+  volumeMm3: number;
+  notches: Notch[];
+  variant?: PartVariant;
+}
