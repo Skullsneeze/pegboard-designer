@@ -49,3 +49,63 @@ export interface CataloguePart {
   notches: Notch[];
   variant?: PartVariant;
 }
+
+export interface Cell {
+  x: number;
+  y: number;
+}
+
+export type Preference = 'fewest-parts' | 'standard-only' | 'mini-only';
+
+export interface BoardSpec {
+  cols: number;
+  rows: number;
+  mounts: Cell[];
+  prefer: Preference;
+  seed?: number;
+}
+
+export interface PlacedPart {
+  partId: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Turned 180° against the catalogue orientation. */
+  rotated: boolean;
+}
+
+/** A wall spacer behind a mount. It replaces the connectors at `nodes` (grid coordinates). */
+export interface PlacedSpacer {
+  partId: string;
+  mount: Cell;
+  nodes: Cell[];
+}
+
+export type WarningCode = 'rounded' | 'no-mounts' | 'mini-fallback';
+
+export interface Warning {
+  code: WarningCode;
+  message: string;
+}
+
+export interface LayoutScore {
+  parts: number;
+  connectors: number;
+  /** Longest straight interior seam as a share of the board, 0–1. */
+  seamVertical: number;
+  seamHorizontal: number;
+  miniParts: number;
+  /** Weighted sum; lower is better. */
+  total: number;
+}
+
+export interface Layout {
+  spec: BoardSpec;
+  parts: PlacedPart[];
+  spacers: PlacedSpacer[];
+  connectors: { xMm: number; yMm: number }[];
+  connectorPartId: string;
+  warnings: Warning[];
+  score: LayoutScore;
+}

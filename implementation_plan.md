@@ -174,7 +174,7 @@ Dependencies: `vue`, `jszip`, `fast-xml-parser`, `lz-string` (URL state). Dev: `
 
 ### 2.1 Grid & validation (`grid.ts`)
 - `cols, rows ≥ 3`. Max size is configurable (default 60×60 cells = 2.4 m).
-- Assign roles. Validate mounts: inside the board, no duplicates, role-compatible. Mid-board mounts must not be adjacent to each other (warning only).
+- Assign roles. Validate mounts: inside the board, no duplicates, role-compatible. Two mounts whose spacers need the same grid node are an error (this covers neighbouring and diagonal mounts).
 
 ### 2.2 Frame (`frame.ts`)
 - The 4 corners: a corner mount if that cell has a mount, otherwise a corner module. Both are handed: variant 1 at top-left/bottom-right, variant 2 at top-right/bottom-left (see §9 Q3).
@@ -203,7 +203,7 @@ Keep the tiler behind an interface (`Tiler = (grid, pieces, opts) => PlacedPart[
 - If detection showed notches on a regular 40 mm pitch, a quick test checks that results match the naive "every seam grid node" rule for simple layouts.
 
 ### 2.5 Mounts & spacers (`mounts.ts`)
-- Map each mount cell to its mount part plus its spacer part.
+- Map each mount cell to its mount part plus its spacer part. A spacer **replaces the connectors** at the nodes it plugs into: corner 1, edge 2, mid 4.
 - Helpers: `defaultMounts(cols, rows)` (the 4 corners) and `suggestMounts(cols, rows, maxSpanMm)` (adds side and mid mounts so no span exceeds maxSpanMm; default 600 mm, configurable — the real limit is unknown).
 
 ### 2.6 BOM & estimates (`bom.ts`)
@@ -294,8 +294,8 @@ Proceed with the **assumption** shown; flag it in the code with `// ASSUMPTION(Q
 | # | Question (for the user or the model's author) | Assumption until answered |
 |---|---|---|
 | Q1 | Permission to open-source and to bundle meshes? | Private repo; meshes never committed; local-file export mode only |
-| Q2 | Exact connector placement rule | Derived from detected notches: connector wherever ≥ 2 parts share a notch point |
-| Q3 | Difference between "corner module" and "corner module 2" | **Resolved:** variant 2 is the mirror image of variant 1 (same mesh, X scale −1). Variant 1 = top-left, and bottom-right when rotated 180°; variant 2 = top-right and bottom-left. The same applies to corner mounts. Two of each per rectangle. (Which hand is which to be confirmed against a print) |
+| Q2 | Exact connector placement rule | **Confirmed:** connector wherever ≥ 2 parts share a notch point, except where a spacer takes that node |
+| Q3 | Difference between "corner module" and "corner module 2" | **Resolved:** variant 2 is the mirror image of variant 1 (same mesh, X scale −1). Variant 1 = top-left, and bottom-right when rotated 180°; variant 2 = top-right and bottom-left. The same applies to corner mounts. Two of each per rectangle. Confirmed by the user, seen from the smooth front face |
 | Q4 | Can side / top-bottom mounts replace any 40 mm edge segment? Can mid mounts go in any field cell? | Yes to both |
 | Q5 | Max span between mounts / load rating | 600 mm default for suggestions, configurable, shown as a hint only |
 | Q6 | Are edge and corner pieces orientation-specific (e.g. a top edge differs from a bottom edge, or needs rotating)? | One part per role, rotated 180° for the opposite side; the BOM counts it under one id |
