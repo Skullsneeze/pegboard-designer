@@ -70,3 +70,54 @@ export function buildBom(
     estimatedHours: estimatedGrams * estimate.hoursPerGram,
   };
 }
+
+/** Short codes for the drawing and the parts list: A, B, … Z, AA, … in parts-list order. */
+export function partCodes(bom: Bom): Map<string, string> {
+  const code = (i: number): string =>
+    (i >= 26 ? code(Math.floor(i / 26) - 1) : '') + String.fromCharCode(65 + (i % 26));
+  return new Map(bom.lines.map((line, i) => [line.part.id, code(i)]));
+}
+
+const exportRows = (bom: Bom) => {
+  const codes = partCodes(bom);
+  return bom.lines.map((l) => [
+    codes.get(l.part.id)!,
+    l.part.id,
+    l.sourceFile,
+    String(l.plate),
+    l.part.plateName,
+    String(l.qty),
+    String(l.plates),
+  ]);
+};
+
+const EXPORT_HEADER = [
+  'Code',
+  'Part',
+  'Source file',
+  'Plate',
+  'Plate name',
+  'Qty',
+  'Plates to print',
+];
+
+export function bomToMarkdown(bom: Bom, title: string): string {
+  const row = (cells: string[]) => `| ${cells.join(' | ')} |`;
+  return [
+    `## ${title}`,
+    '',
+    row(EXPORT_HEADER),
+    row(EXPORT_HEADER.map(() => '---')),
+    ...exportRows(bom).map(row),
+    '',
+    `${bom.boardParts} board parts, ${bom.connectors} connectors, ${bom.spacers} spacers. ${bom.plates} plates to print in total; parts that share a plate are counted once.`,
+    '',
+  ].join('\n');
+}
+
+export function bomToCsv(bom: Bom): string {
+  const cell = (text: string) => (/[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text);
+  return (
+    [EXPORT_HEADER, ...exportRows(bom)].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n'
+  );
+}

@@ -1,6 +1,16 @@
 import { expect, it } from 'vitest';
 import { catalogue, getPart } from '../catalogue';
-import { buildBom, defaultMounts, generateLayout } from './index';
+import {
+  bomToCsv,
+  bomToMarkdown,
+  buildBom,
+  defaultMounts,
+  generateLayout,
+  partCodes,
+  perimeterMounts,
+  spanWarnings,
+  suggestMounts,
+} from './index';
 import { createSplitter } from './split';
 import { mergePieces } from './tiler';
 
@@ -58,4 +68,37 @@ it('counts shared plates once', () => {
   expect(bom.plates).toBe(8);
   const cm3 = bom.lines.reduce((n, l) => n + (getPart(l.part.id).volumeMm3 / 1000) * l.qty, 0);
   expect(bom.estimatedGrams).toBeCloseTo(cm3 * 1.27 * 0.45);
+});
+
+it('exports the parts list', () => {
+  const layout = generateLayout(
+    { cols: 9, rows: 9, mounts: [{ x: 4, y: 0 }], prefer: 'fewest-parts' },
+    catalogue,
+  );
+  const bom = buildBom(layout, catalogue);
+  expect([...partCodes(bom).values()].slice(0, 3)).toEqual(['A', 'B', 'C']);
+  const csv = bomToCsv(bom).trimEnd().split('\r\n');
+  expect(csv).toHaveLength(bom.lines.length + 1);
+  // A plate name with a comma is quoted.
+  expect(csv.some((l) => l.includes('"side, top & bottom module distance connector x4"'))).toBe(
+    true,
+  );
+  expect(bomToMarkdown(bom, 'Test')).toContain(`${bom.plates} plates`);
+});
+
+it('warns about wide spans only', () => {
+  for (const [cols, rows] of [
+    [10, 10],
+    [40, 25],
+    [60, 60],
+    [60, 3],
+  ] as const)
+    expect(spanWarnings({ cols, rows, mounts: suggestMounts(cols, rows, 600) }, 600)).toEqual([]);
+  const corners = spanWarnings({ cols: 25, rows: 10, mounts: defaultMounts(25, 10) }, 600);
+  expect(corners).toHaveLength(2);
+  expect(corners[0]!.message).toBe('Edge gaps over 600 mm: top 960 mm, bottom 960 mm');
+  expect(corners[1]!.message).toContain('nearest mount');
+  const ring = spanWarnings({ cols: 40, rows: 40, mounts: perimeterMounts(40, 40, 600) }, 600);
+  expect(ring).toHaveLength(1);
+  expect(ring[0]!.message).toContain('nearest mount');
 });

@@ -2,5 +2,10 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": { "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": ["vite/client"] },
   "include": ["src/**/*.ts", "src/**/*.vue"],
-  "exclude": ["src/cli", "src/**/*.test.ts"]
+  "exclude": [
+    "src/cli",
+    "src/engine/**/*.test.ts",
+    "src/catalogue/**/*.test.ts",
+    "src/threemf/**/*.test.ts"
+  ]
 }

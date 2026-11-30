@@ -1,6 +1,14 @@
 import { cellRole, G, spacerNodes, type CellRole } from './grid';
 import { cornerPlacement, findPart } from './parts';
-import type { BoardSpec, CataloguePart, Cell, PartRole, PlacedPart, PlacedSpacer } from './types';
+import type {
+  BoardSpec,
+  CataloguePart,
+  Cell,
+  PartRole,
+  PlacedPart,
+  PlacedSpacer,
+  Warning,
+} from './types';
 
 // ASSUMPTION(Q5): the real span limit is unknown; this only drives suggestions.
 export const DEFAULT_MAX_SPAN_MM = 600;
@@ -63,4 +71,82 @@ export function suggestMounts(cols: number, rows: number, maxSpanMm = DEFAULT_MA
   return positions(rows, maxSpanMm).flatMap((y) =>
     positions(cols, maxSpanMm).map((x) => ({ x, y })),
   );
+}
+
+/** Corners plus the edge mounts of `suggestMounts`; nothing in the field. */
+export function perimeterMounts(
+  cols: number,
+  rows: number,
+  maxSpanMm = DEFAULT_MAX_SPAN_MM,
+): Cell[] {
+  return suggestMounts(cols, rows, maxSpanMm).filter((c) => cellRole(cols, rows, c) !== 'field');
+}
+
+/** Drops mounts that are outside the board, repeated or too close to an earlier one. */
+export function keepBuildable(cols: number, rows: number, mounts: Cell[]): Cell[] {
+  const used = new Set<string>();
+  return mounts.filter((cell) => {
+    if (cell.x < 0 || cell.y < 0 || cell.x >= cols || cell.y >= rows) return false;
+    const nodes = spacerNodes(cols, rows, cell).map((n) => `${n.x},${n.y}`);
+    if (nodes.some((n) => used.has(n))) return false;
+    nodes.forEach((n) => used.add(n));
+    return true;
+  });
+}
+
+/** Carries mounts over to a new board size. Mounts on the right and bottom edges stay there. */
+export function resizeMounts(
+  mounts: Cell[],
+  from: { cols: number; rows: number },
+  to: { cols: number; rows: number },
+): Cell[] {
+  const moved = mounts.map(({ x, y }) => ({
+    x: x === from.cols - 1 ? to.cols - 1 : x,
+    y: y === from.rows - 1 ? to.rows - 1 : y,
+  }));
+  const isCorner = (c: Cell) => cellRole(to.cols, to.rows, c) === 'corner';
+  // Corners first, so they win when the board shrinks onto other mounts.
+  return keepBuildable(to.cols, to.rows, [
+    ...moved.filter((c) => isCorner(c)),
+    ...moved.filter((c) => !isCorner(c)),
+  ]);
+}
+
+/** Hints where mounts are further apart than `maxSpanMm`. Not a load rating. */
+export function spanWarnings(
+  { cols, rows, mounts }: Pick<BoardSpec, 'cols' | 'rows' | 'mounts'>,
+  maxSpanMm: number,
+): Warning[] {
+  if (!mounts.length) return [];
+  const warnings: Warning[] = [];
+
+  const sides: [string, number, number[]][] = [
+    ['top', cols, mounts.filter((m) => m.y === 0).map((m) => m.x)],
+    ['bottom', cols, mounts.filter((m) => m.y === rows - 1).map((m) => m.x)],
+    ['left', rows, mounts.filter((m) => m.x === 0).map((m) => m.y)],
+    ['right', rows, mounts.filter((m) => m.x === cols - 1).map((m) => m.y)],
+  ];
+  const wide = sides.flatMap(([side, length, at]) => {
+    const stops = [...new Set([0, ...at, length - 1])].sort((a, b) => a - b);
+    const gap = Math.max(...stops.map((s, i) => s - (stops[i - 1] ?? 0))) * G;
+    return gap > maxSpanMm ? [`${side} ${gap} mm`] : [];
+  });
+  if (wide.length)
+    warnings.push({
+      code: 'span',
+      message: `Edge gaps over ${maxSpanMm} mm: ${wide.join(', ')}`,
+    });
+
+  // In a grid of mounts exactly maxSpan apart, the furthest point is maxSpan / √2 away.
+  let furthest = 0;
+  for (let y = 0; y < rows; y++)
+    for (let x = 0; x < cols; x++)
+      furthest = Math.max(furthest, Math.min(...mounts.map((m) => Math.hypot(m.x - x, m.y - y))));
+  const reach = maxSpanMm / Math.SQRT2;
+  if (furthest * G > reach + G / 2)
+    warnings.push({
+      code: 'span',
+      message: `Part of the board is ${Math.round(furthest * G)} mm from the nearest mount (about ${Math.round(reach)} mm fits the limit)`,
+    });
+  return warnings;
 }

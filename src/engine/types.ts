@@ -82,7 +82,7 @@ export interface PlacedSpacer {
   nodes: Cell[];
 }
 
-export type WarningCode = 'rounded' | 'no-mounts' | 'mini-fallback';
+export type WarningCode = 'rounded' | 'no-mounts' | 'mini-fallback' | 'span';
 
 export interface Warning {
   code: WarningCode;
