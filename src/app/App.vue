@@ -134,7 +134,14 @@ const print = () => window.print();
       <ExportPanel :bom="bom" :title="title" :sources="sources" />
     </section>
     <footer class="foot">
-      For the modular pegboard 3.0 models by AdamKozakGrafika. This is an independent project.
+      For the
+      <a
+        href="https://makerworld.com/en/models/2572477-ikea-skadis-modular-pegboard-3-0"
+        target="_blank"
+        rel="noopener"
+        >modular pegboard 3.0 models</a
+      >
+      by AdamKozakGrafika. This is an independent project.
     </footer>
   </div>
 </template>
