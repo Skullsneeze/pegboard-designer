@@ -17,6 +17,8 @@
   --part-text: #17201d;
   --slot: #1b232126;
   --hardware: #14201c;
+  --part-hardware: #5d7a70;
+  --wall: #e4e2dc;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -37,6 +39,8 @@
     --part-text: #eff5f2;
     --slot: #00000059;
     --hardware: #eaf2ef;
+    --part-hardware: #8fb3a6;
+    --wall: #262b29;
   }
 }
 * {
@@ -133,7 +137,30 @@ button.primary {
 }
 .board {
   grid-area: board;
+  position: relative;
   min-height: 0;
+}
+.view-switch {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+}
+.view-switch,
+.modes {
+  display: inline-flex;
+}
+:is(.view-switch, .modes) button {
+  border-radius: 4px 0 0 4px;
+}
+:is(.view-switch, .modes) button + button {
+  margin-left: -1px;
+  border-radius: 0 4px 4px 0;
+}
+:is(.view-switch, .modes) [aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 .foot {
   grid-area: foot;
@@ -198,8 +225,9 @@ button.primary {
   .foot {
     display: none !important;
   }
-  .print-only {
-    display: block;
+  .print-only,
+  .drawing {
+    display: block !important;
   }
   .bom {
     border: 0;

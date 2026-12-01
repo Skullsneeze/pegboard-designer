@@ -1,19 +1,21 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { catalogue } from '../../catalogue';
 import type { Bom } from '../../engine';
 import type { ExportFormat, ExportResult } from '../../threemf/export';
-import type { Project } from '../../threemf/parse';
 import { download } from '../download';
+import type { Sources } from '../state/useSources';
 
-const props = defineProps<{ bom: Bom; title: string }>();
+const props = defineProps<{ bom: Bom; title: string; sources: Sources }>();
+const { projects, reading, problem, dragging, add } = props.sources;
 
 const files = [...new Set(catalogue.map((p) => p.sourceFile))].sort();
-const projects = shallowRef<ReadonlyMap<string, Project>>(new Map());
-const busy = ref('');
+const saving = ref(false);
+const busy = computed(() =>
+  reading.value ? 'Reading files…' : saving.value ? 'Building the 3MF…' : '',
+);
 const message = ref('');
 const format = ref<ExportFormat>('bambu');
-const dragging = ref(false);
 const input = ref<HTMLInputElement>();
 
 const needed = computed(() => new Set(props.bom.lines.map((l) => l.sourceFile)));
@@ -21,33 +23,8 @@ const missing = computed(() => [...needed.value].filter((f) => !projects.value.h
 const status = (file: string) =>
   projects.value.has(file) ? 'added' : needed.value.has(file) ? 'needed' : 'not needed';
 
-async function add(list: FileList | null | undefined) {
-  const added = [...(list ?? [])];
-  if (!added.length) return;
-  message.value = '';
-  busy.value = 'Reading files…';
-  const problems: string[] = [];
-  try {
-    const [{ readProject }, { matchSource }] = await Promise.all([
-      import('../../threemf/parse'),
-      import('../../threemf/source'),
-    ]);
-    for (const file of added) {
-      try {
-        const project = await readProject(await file.arrayBuffer());
-        const source = matchSource(project, catalogue);
-        if (source) projects.value = new Map(projects.value).set(source, project);
-        else problems.push(`${file.name} isn't one of the three original files.`);
-      } catch {
-        problems.push(`${file.name} can't be read as a Bambu Studio 3MF.`);
-      }
-    }
-  } catch {
-    problems.push("Couldn't load the 3MF reader. Reload the page and try again.");
-  }
-  busy.value = '';
-  message.value = problems.join(' ');
-}
+// A new file makes the last message outdated.
+watch(reading, () => (message.value = ''));
 
 function savedMessage({ beds, printer, lostSettings }: ExportResult): string {
   if (format.value === 'bambu')
@@ -67,7 +44,8 @@ function savedMessage({ beds, printer, lostSettings }: ExportResult): string {
 
 async function save() {
   message.value = '';
-  busy.value = 'Building the 3MF…';
+  problem.value = '';
+  saving.value = true;
   try {
     const { exportBom } = await import('../../threemf/export');
     const result = await exportBom(props.bom, props.title, projects.value, format.value);
@@ -77,40 +55,13 @@ async function save() {
   } catch (error) {
     message.value = (error as Error).message;
   }
-  busy.value = '';
+  saving.value = false;
 }
 
 function pick(event: Event) {
   const el = event.target as HTMLInputElement;
   void add(el.files).then(() => (el.value = ''));
 }
-
-// Files can be dropped anywhere on the page.
-const hasFiles = (event: DragEvent) => event.dataTransfer?.types.includes('Files') ?? false;
-function onDragOver(event: DragEvent) {
-  if (!hasFiles(event)) return;
-  event.preventDefault();
-  dragging.value = true;
-}
-function onDragLeave(event: DragEvent) {
-  if (!event.relatedTarget) dragging.value = false;
-}
-function onDrop(event: DragEvent) {
-  dragging.value = false;
-  if (!hasFiles(event)) return;
-  event.preventDefault();
-  void add(event.dataTransfer?.files);
-}
-onMounted(() => {
-  window.addEventListener('dragover', onDragOver);
-  window.addEventListener('dragleave', onDragLeave);
-  window.addEventListener('drop', onDrop);
-});
-onBeforeUnmount(() => {
-  window.removeEventListener('dragover', onDragOver);
-  window.removeEventListener('dragleave', onDragLeave);
-  window.removeEventListener('drop', onDrop);
-});
 </script>
 
 <template>
@@ -139,7 +90,7 @@ onBeforeUnmount(() => {
         Save print file
       </button>
     </p>
-    <p aria-live="polite">{{ busy || message }}</p>
+    <p aria-live="polite">{{ busy || problem || message }}</p>
     <input ref="input" type="file" accept=".3mf" multiple hidden @change="pick" />
   </div>
 </template>

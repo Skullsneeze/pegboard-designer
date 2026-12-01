@@ -370,21 +370,6 @@ const legend = [
   align-items: center;
   gap: 5px;
 }
-.modes {
-  display: inline-flex;
-}
-.modes button {
-  border-radius: 4px 0 0 4px;
-}
-.modes button + button {
-  margin-left: -1px;
-  border-radius: 0 4px 4px 0;
-}
-.modes [aria-pressed='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-text);
-}
 .lock-key {
   width: 13px;
   height: 13px;

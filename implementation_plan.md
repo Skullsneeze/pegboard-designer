@@ -263,7 +263,7 @@ Because the meshes aren't bundled, the user drops the three original 3MFs onto t
 - **Polyomino boards:** a paint/erase cells tool and presets (L, U, T, rectangle with cut-out). Frame roles come from neighbour masks: outer corner (2 orthogonal neighbours missing), edge (1 missing), inner corner (an empty diagonal with both orthogonal neighbours present). **Blocked on how inner corners are built** (§9).
 - ~~Manual merge / split / lock of parts (moved from M3).~~ Done.
 - An ILP tiler for "optimise" mode.
-- A 3D preview with three.js (boxes first; real meshes in local-file mode).
+- ~~A 3D preview with three.js (boxes first; real meshes in local-file mode).~~ Done.
 - Weight/load hints once the author gives guidance.
 - Deployment: GitHub Pages or Netlify via CI (`pnpm test && pnpm build`).
 

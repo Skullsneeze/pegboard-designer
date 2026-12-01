@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, shallowRef, watch } from 'vue';
+import { computed, defineAsyncComponent, onMounted, ref, shallowRef, watch } from 'vue';
 import { G, rectKey, toRect, type Cell, type Rect } from '../engine';
 import BoardCanvas, { type EditMode } from './components/BoardCanvas.vue';
 import BomPanel from './components/BomPanel.vue';
@@ -10,12 +10,18 @@ import WarningsList from './components/WarningsList.vue';
 import { download } from './download';
 import { designToJson, isEditable } from './state/design';
 import { syncHash, useDesign } from './state/useDesign';
+import { useSources } from './state/useSources';
+
+// three.js is large, so it only loads when someone opens the preview.
+const BoardPreview = defineAsyncComponent(() => import('./components/BoardPreview.vue'));
 
 const store = useDesign();
 if (typeof window !== 'undefined') syncHash(store);
 
 const { design, layout, bom, codes, warnings, notice } = store;
 
+const sources = useSources();
+const view = ref<'drawing' | '3d'>('drawing');
 const mode = ref<EditMode>('mounts');
 const selection = shallowRef<Rect[]>([]);
 watch([layout, mode], () => (selection.value = []));
@@ -88,7 +94,21 @@ onMounted(() => (document.title = 'SKÅDIS modular board designer'));
     </aside>
     <main class="board">
       <h1 class="print-only">{{ title }}</h1>
+      <div class="view-switch screen-only" role="group" aria-label="View">
+        <button type="button" :aria-pressed="view === 'drawing'" @click="view = 'drawing'">
+          Drawing
+        </button>
+        <button type="button" :aria-pressed="view === '3d'" @click="view = '3d'">3D</button>
+      </div>
+      <BoardPreview
+        v-if="view === '3d'"
+        class="screen-only"
+        :layout="layout"
+        :projects="sources.projects.value"
+      />
       <BoardCanvas
+        v-show="view === 'drawing'"
+        class="drawing"
         :layout="layout"
         :codes="codes"
         :mode="mode"
@@ -112,7 +132,7 @@ onMounted(() => (document.title = 'SKÅDIS modular board designer'));
     </main>
     <section class="bom">
       <BomPanel :bom="bom" :codes="codes" :title="title" />
-      <ExportPanel :bom="bom" :title="title" />
+      <ExportPanel :bom="bom" :title="title" :sources="sources" />
     </section>
     <footer class="foot">
       For the “IKEA Skadis modular pegboard 3.0” model by AdamKozakGrafika. Not affiliated with
