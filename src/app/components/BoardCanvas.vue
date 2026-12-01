@@ -116,7 +116,7 @@ function onMove(event: PointerEvent) {
   }
   const cell = event.pointerType === 'touch' ? null : cellAt(event);
   const part = cell && partAt(cell);
-  const box = svg.value?.getBoundingClientRect();
+  const box = svg.value?.parentElement?.getBoundingClientRect();
   hover.value =
     part && box ? { part, left: event.clientX - box.left, top: event.clientY - box.top } : null;
 }
