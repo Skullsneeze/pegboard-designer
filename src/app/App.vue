@@ -75,6 +75,9 @@ const print = () => window.print();
   <div class="app">
     <header class="head">
       <h1>Modular Pegboard Designer</h1>
+      <a class="taco" href="https://buymeacoffee.com/skullsneeze" target="_blank" rel="noopener">
+        <span aria-hidden="true">🌮</span> Buy me a taco
+      </a>
       <button type="button" class="primary" @click="share">{{ shareLabel }}</button>
       <button type="button" @click="save">Save file</button>
       <button type="button" @click="fileInput?.click()">Open file</button>
