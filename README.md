@@ -2,6 +2,8 @@
 
 Design a 3D-printed wall pegboard in your browser. Enter a size, choose where it mounts to the wall, and get a layout, a parts list and a file that is ready to slice.
 
+**[Open the app](https://skullsneeze.github.io/pegboard-designer/)**
+
 ![A 1000 × 680 mm board with its parts list](docs/screenshot.png)
 
 It works with the [modular pegboard 3.0 models](https://makerworld.com/en/models/2572477-ikea-skadis-modular-pegboard-3-0) by [AdamKozakGrafika](https://makerworld.com/en/@adamkozak) on MakerWorld. The models are not included: download the original 3MF files from the [model page](https://makerworld.com/en/models/2572477-ikea-skadis-modular-pegboard-3-0) to print.
