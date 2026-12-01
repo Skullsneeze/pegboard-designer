@@ -1,4 +1,4 @@
-# SKÅDIS designer
+# Modular Pegboard Designer
 - Vue 3 + Vite + TS, pnpm, Vitest. Frontend only.
 - Units: integer mm internally; grid unit G = 40 mm. Grid origin top-left, x right, y down.
 - src/engine is pure TS: no Vue/DOM imports. All layout logic lives there and is unit-tested.

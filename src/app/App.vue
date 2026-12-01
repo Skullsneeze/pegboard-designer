@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted, ref, shallowRef, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, shallowRef, watch } from 'vue';
 import { G, rectKey, toRect, type Cell, type Rect } from '../engine';
 import BoardCanvas, { type EditMode } from './components/BoardCanvas.vue';
 import BomPanel from './components/BomPanel.vue';
@@ -69,13 +69,12 @@ async function openFile(event: Event) {
 
 const save = () => download('pegboard.json', designToJson(store.design.value), 'application/json');
 const print = () => window.print();
-onMounted(() => (document.title = 'SKÅDIS modular board designer'));
 </script>
 
 <template>
   <div class="app">
     <header class="head">
-      <h1>SKÅDIS modular board designer</h1>
+      <h1>Modular Pegboard Designer</h1>
       <button type="button" class="primary" @click="share">{{ shareLabel }}</button>
       <button type="button" @click="save">Save file</button>
       <button type="button" @click="fileInput?.click()">Open file</button>
@@ -135,8 +134,7 @@ onMounted(() => (document.title = 'SKÅDIS modular board designer'));
       <ExportPanel :bom="bom" :title="title" :sources="sources" />
     </section>
     <footer class="foot">
-      For the “IKEA Skadis modular pegboard 3.0” model by AdamKozakGrafika. Not affiliated with
-      IKEA.
+      For the modular pegboard 3.0 models by AdamKozakGrafika. This is an independent project.
     </footer>
   </div>
 </template>

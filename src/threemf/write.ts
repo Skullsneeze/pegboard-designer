@@ -45,7 +45,7 @@ export const creditXml = (title: string) =>
   [
     `<metadata name="Title">${escapeXml(title)}</metadata>`,
     '<metadata name="Designer">AdamKozakGrafika</metadata>',
-    '<metadata name="Description">Parts from IKEA Skadis modular pegboard 3.0</metadata>',
+    '<metadata name="Description">Parts from the modular pegboard 3.0 by AdamKozakGrafika</metadata>',
   ].join('\n');
 
 export const CONTENT_TYPES =
@@ -85,7 +85,7 @@ export async function write3mf({ title, objects }: WriteOptions): Promise<Uint8A
       `<model unit="millimeter" xml:lang="en-US" xmlns="${CORE_NS}">`,
       creditXml(title),
       '<metadata name="LicenseTerms">Standard Digital File License</metadata>',
-      '<metadata name="Application">skadis-designer</metadata>',
+      '<metadata name="Application">modular-pegboard-designer</metadata>',
       `<resources>${resources.join('\n')}</resources>`,
       `<build>${items.join('\n')}</build>`,
       '</model>',

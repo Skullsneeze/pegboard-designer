@@ -1,4 +1,4 @@
-# SKÅDIS Modular Board Designer — Implementation Plan
+# Modular Pegboard Designer — Implementation Plan
 
 > Hand-off document for a Claude Code session. Work through the milestones in order. Each milestone ends with a **checkpoint**: run the tests, commit, summarise what was built, and stop for review before starting the next one.
 
@@ -278,7 +278,7 @@ Because the meshes aren't bundled, the user drops the three original 3MFs onto t
 ## 8. CLAUDE.md (create in M0)
 
 ```md
-# SKÅDIS designer
+# Modular Pegboard Designer
 - Vue 3 + Vite + TS, pnpm, Vitest. Frontend only.
 - Units: integer mm internally; grid unit G = 40 mm. Grid origin top-left, x right, y down.
 - src/engine is pure TS: no Vue/DOM imports. All layout logic lives there and is unit-tested.
