@@ -4,7 +4,7 @@ Design a 3D-printed wall pegboard in your browser. Enter a size, choose where it
 
 ![A 1000 × 680 mm board with its parts list](docs/screenshot.png)
 
-It works with the [modular pegboard 3.0 models](https://makerworld.com/en/models/2572477-ikea-skadis-modular-pegboard-3-0) by AdamKozakGrafika on MakerWorld. The models are not included: you need your own copy of the original files to print.
+It works with the [modular pegboard 3.0 models](https://makerworld.com/en/models/2572477-ikea-skadis-modular-pegboard-3-0) by [AdamKozakGrafika](https://makerworld.com/en/@adamkozak) on MakerWorld. The models are not included: download the original 3MF files from the [model page](https://makerworld.com/en/models/2572477-ikea-skadis-modular-pegboard-3-0) to print.
 
 ## What it does
 
@@ -19,7 +19,7 @@ It works with the [modular pegboard 3.0 models](https://makerworld.com/en/models
 ## Make a print file
 
 1. Design your board.
-2. Drop the original 3MF files on the page. The app shows which ones your design needs:
+2. Download the original 3MF files from the [model page](https://makerworld.com/en/models/2572477-ikea-skadis-modular-pegboard-3-0) and drop them on the app. The app shows which ones your design needs:
    - `SKADIS_modular_board_3.0_standard_comp.3mf`
    - `SKADIS_modular_board_3.0_mini_comp.3mf`
    - `SKADIS_modular_board_3.0_mounting.3mf`
@@ -72,6 +72,6 @@ The app is a static site. To publish it on GitHub Pages, set **Settings → Page
 
 The code in this repository is available under the [MIT licence](LICENSE).
 
-The licence does not cover the [pegboard models](https://makerworld.com/en/models/2572477-ikea-skadis-modular-pegboard-3-0). They are by **AdamKozakGrafika**, under MakerWorld's Standard Digital File License, and so are the parts in any print file you make with this app. Check that licence before you share them.
+The licence does not cover the [pegboard models](https://makerworld.com/en/models/2572477-ikea-skadis-modular-pegboard-3-0). They are by [AdamKozakGrafika](https://makerworld.com/en/@adamkozak), under MakerWorld's Standard Digital File License, and so are the parts in any print file you make with this app. Check that licence before you share them.
 
 This is an independent project. It is not made or endorsed by the models' designer or by the maker of the pegboard system the models are compatible with.

@@ -8,6 +8,7 @@ import EditBar from './components/EditBar.vue';
 import ExportPanel from './components/ExportPanel.vue';
 import WarningsList from './components/WarningsList.vue';
 import { download } from './download';
+import { DESIGNER_URL, MODEL_URL } from './links';
 import { designToJson, isEditable } from './state/design';
 import { syncHash, useDesign } from './state/useDesign';
 import { useSources } from './state/useSources';
@@ -75,9 +76,6 @@ const print = () => window.print();
   <div class="app">
     <header class="head">
       <h1>Modular Pegboard Designer</h1>
-      <a class="taco" href="https://buymeacoffee.com/skullsneeze" target="_blank" rel="noopener">
-        <span aria-hidden="true">🌮</span> Buy me a taco
-      </a>
       <button type="button" class="primary" @click="share">{{ shareLabel }}</button>
       <button type="button" @click="save">Save file</button>
       <button type="button" @click="fileInput?.click()">Open file</button>
@@ -138,13 +136,9 @@ const print = () => window.print();
     </section>
     <footer class="foot">
       For the
-      <a
-        href="https://makerworld.com/en/models/2572477-ikea-skadis-modular-pegboard-3-0"
-        target="_blank"
-        rel="noopener"
-        >modular pegboard 3.0 models</a
-      >
-      by AdamKozakGrafika. This is an independent project.
+      <a :href="MODEL_URL" target="_blank" rel="noopener">modular pegboard 3.0 models</a> by
+      <a :href="DESIGNER_URL" target="_blank" rel="noopener">AdamKozakGrafika</a>. This is an
+      independent project.
     </footer>
   </div>
 </template>

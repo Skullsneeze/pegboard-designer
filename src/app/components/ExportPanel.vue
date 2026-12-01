@@ -4,6 +4,7 @@ import { catalogue } from '../../catalogue';
 import type { Bom } from '../../engine';
 import type { ExportFormat, ExportResult } from '../../threemf/export';
 import { download } from '../download';
+import { MODEL_URL } from '../links';
 import type { Sources } from '../state/useSources';
 
 const props = defineProps<{ bom: Bom; title: string; sources: Sources }>();
@@ -68,8 +69,9 @@ function pick(event: Event) {
   <div class="export screen-only" :class="{ dragging }">
     <h2>Print file</h2>
     <p class="muted">
-      Drop the original 3MF files on this page to get one file with every part. They stay in your
-      browser.
+      Download the original 3MF files from the
+      <a :href="MODEL_URL" target="_blank" rel="noopener">model page on MakerWorld</a>, then drop
+      them on this page to get one file with every part. They stay in your browser.
     </p>
     <ul>
       <li v-for="file in files" :key="file" :class="{ added: projects.has(file) }">

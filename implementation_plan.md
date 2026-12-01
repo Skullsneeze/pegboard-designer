@@ -11,7 +11,7 @@ A browser app for designing a wall pegboard built from the 3D-printable **"IKEA 
 - Tests: **Vitest**. Lint/format: ESLint + Prettier.
 - Package manager: **pnpm**, as a single package (no monorepo).
 - Source 3MF files are **not committed**. They live in a gitignored `source-3mf/` folder. Only the derived `catalogue.json` (dimensions, notches, volumes; no meshes) is committed.
-- The project will be open-source if the original author agrees; until then the repo stays private / personal.
+- The author agreed to the app with user-supplied 3MF files (see Q1). Model files are never bundled or hosted.
 
 ## 1. Source files
 
@@ -295,7 +295,7 @@ Proceed with the **assumption** shown; flag it in the code with `// ASSUMPTION(Q
 
 | # | Question (for the user or the model's author) | Assumption until answered |
 |---|---|---|
-| Q1 | Permission to open-source and to bundle meshes? | Private repo; meshes never committed; local-file export mode only |
+| Q1 | Permission to open-source and to bundle meshes? | **Answered by the author:** model files must not be bundled or hosted (MakerWorld Exclusive Model Program). Users download the 3MFs from MakerWorld and load them in the app, which links to the model page and credits the designer |
 | Q2 | Exact connector placement rule | **Confirmed:** connector wherever ≥ 2 parts share a notch point, except where a spacer takes that node |
 | Q3 | Difference between "corner module" and "corner module 2" | **Resolved:** variant 2 is the mirror image of variant 1 (same mesh, X scale −1). Variant 1 = top-left, and bottom-right when rotated 180°; variant 2 = top-right and bottom-left. The same applies to corner mounts. Two of each per rectangle. Confirmed by the user, seen from the smooth front face |
 | Q4 | Can side / top-bottom mounts replace any 40 mm edge segment? Can mid mounts go in any field cell? | Yes to both |

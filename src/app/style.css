@@ -85,18 +85,6 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.taco {
-  padding: 5px 9px;
-  border: 1px solid #000;
-  border-radius: 4px;
-  background: #ffdd00;
-  color: #000;
-  font-weight: 600;
-  text-decoration: none;
-}
-.taco:hover {
-  background: #ffe84d;
-}
 button.primary {
   background: var(--accent);
   border-color: var(--accent);
