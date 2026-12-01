@@ -1,10 +1,18 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { getPart } from '../../catalogue';
-import { G, type Cell, type Layout, type PlacedPart } from '../../engine';
+import { G, type Cell, type Layout, type PlacedPart, type Rect } from '../../engine';
 
-const props = defineProps<{ layout: Layout; codes: Map<string, string> }>();
-const emit = defineEmits<{ toggle: [cell: Cell] }>();
+export type EditMode = 'mounts' | 'parts';
+
+const props = defineProps<{
+  layout: Layout;
+  codes: Map<string, string>;
+  mode: EditMode;
+  selection: Rect[];
+  locked: Rect[];
+}>();
+const emit = defineEmits<{ cell: [cell: Cell]; mode: [mode: EditMode] }>();
 
 /** Room around the board for the dimension lines. */
 const MARGIN = 70;
@@ -117,7 +125,7 @@ function onUp(event: PointerEvent) {
   const clicked = press && !press.moved;
   press = null;
   const cell = clicked ? cellAt(event) : null;
-  if (cell) emit('toggle', cell);
+  if (cell) emit('cell', cell);
 }
 
 function onLeave() {
@@ -151,7 +159,7 @@ function onKey(event: KeyboardEvent) {
       x: Math.min(Math.max(cursor.value.x + move[0], 0), cols.value - 1),
       y: Math.min(Math.max(cursor.value.y + move[1], 0), rows.value - 1),
     };
-  } else if (event.key === 'Enter' || event.key === ' ') emit('toggle', cursor.value);
+  } else if (event.key === 'Enter' || event.key === ' ') emit('cell', cursor.value);
   else if (event.key === '+' || event.key === '=') zoom(0.8);
   else if (event.key === '-') zoom(1.25);
   else if (event.key === '0') fit();
@@ -180,11 +188,20 @@ const legend = [
 <template>
   <div class="canvas">
     <div class="toolbar screen-only">
+      <span class="modes" role="group" aria-label="Clicking the board edits">
+        <button type="button" :aria-pressed="mode === 'mounts'" @click="emit('mode', 'mounts')">
+          Edit mounts
+        </button>
+        <button type="button" :aria-pressed="mode === 'parts'" @click="emit('mode', 'parts')">
+          Edit parts
+        </button>
+      </span>
       <span v-for="[id, label] in legend" :key="id" class="key">
         <i :class="['swatch', id]" />{{ label }}
       </span>
       <span class="key"><i class="dot" />Connector</span>
       <span class="key"><i class="square" />Spacer</span>
+      <span v-if="locked.length" class="key"><i class="lock-key" />Locked</span>
       <label class="key"><input v-model="showSlots" type="checkbox" />Slots</label>
       <span class="zoom">
         <button type="button" aria-label="Zoom in" @click="zoom(0.8)">+</button>
@@ -192,13 +209,14 @@ const legend = [
         <button type="button" @click="fit">Fit</button>
       </span>
     </div>
+    <slot />
 
     <svg
       ref="svg"
       :viewBox="`${view.x} ${view.y} ${view.w} ${view.h}`"
       tabindex="0"
       role="application"
-      :aria-label="`Board seen from the front, ${width} by ${height} mm. Arrow keys move, Enter adds or removes a mount.`"
+      :aria-label="`Board seen from the front, ${width} by ${height} mm. Arrow keys move, Enter ${mode === 'mounts' ? 'adds or removes a mount' : 'selects a part'}.`"
       @wheel.prevent="onWheel"
       @pointerdown="onDown"
       @pointermove="onMove"
@@ -272,6 +290,26 @@ const legend = [
           <path :d="`M${m.x * G + 16} ${m.y * G + 20}h8m-4-4v8`" />
         </g>
       </g>
+      <g class="plain">
+        <rect
+          v-for="r in locked"
+          :key="`${r.x},${r.y}`"
+          :x="r.x * G + 5"
+          :y="r.y * G + 5"
+          :width="r.w * G - 10"
+          :height="r.h * G - 10"
+          class="locked"
+        />
+        <rect
+          v-for="r in selection"
+          :key="`${r.x},${r.y}`"
+          :x="r.x * G + 2"
+          :y="r.y * G + 2"
+          :width="r.w * G - 4"
+          :height="r.h * G - 4"
+          class="selected screen-only"
+        />
+      </g>
       <g class="labels plain">
         <template v-for="p in layout.parts" :key="`${p.x},${p.y}`">
           <text
@@ -331,6 +369,38 @@ const legend = [
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+.modes {
+  display: inline-flex;
+}
+.modes button {
+  border-radius: 4px 0 0 4px;
+}
+.modes button + button {
+  margin-left: -1px;
+  border-radius: 0 4px 4px 0;
+}
+.modes [aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.lock-key {
+  width: 13px;
+  height: 13px;
+  border: 2px dashed var(--part-line);
+}
+.locked {
+  fill: none;
+  stroke: var(--part-line);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+.selected {
+  fill: var(--accent);
+  fill-opacity: 0.18;
+  stroke: var(--accent);
+  stroke-width: 5;
 }
 .zoom {
   display: inline-flex;
@@ -470,6 +540,9 @@ svg:focus-visible {
   transform: translate(14px, 14px);
 }
 @media print {
+  .locked {
+    display: none;
+  }
   .canvas {
     display: block;
   }

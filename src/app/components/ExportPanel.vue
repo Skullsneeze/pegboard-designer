@@ -188,8 +188,4 @@ li {
   gap: 8px;
   margin: 10px 0;
 }
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 </style>

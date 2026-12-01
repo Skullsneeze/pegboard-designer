@@ -1,19 +1,42 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
-import { G } from '../engine';
-import BoardCanvas from './components/BoardCanvas.vue';
+import { computed, onMounted, ref, shallowRef, watch } from 'vue';
+import { G, rectKey, toRect, type Cell, type Rect } from '../engine';
+import BoardCanvas, { type EditMode } from './components/BoardCanvas.vue';
 import BomPanel from './components/BomPanel.vue';
 import ControlsPanel from './components/ControlsPanel.vue';
+import EditBar from './components/EditBar.vue';
 import ExportPanel from './components/ExportPanel.vue';
 import WarningsList from './components/WarningsList.vue';
 import { download } from './download';
-import { designToJson } from './state/design';
+import { designToJson, isEditable } from './state/design';
 import { syncHash, useDesign } from './state/useDesign';
 
 const store = useDesign();
 if (typeof window !== 'undefined') syncHash(store);
 
-const { layout, bom, codes, warnings, notice } = store;
+const { design, layout, bom, codes, warnings, notice } = store;
+
+const mode = ref<EditMode>('mounts');
+const selection = shallowRef<Rect[]>([]);
+watch([layout, mode], () => (selection.value = []));
+const edited = computed(() => design.value.locked.length + design.value.frozen.length > 0);
+
+function onCell(cell: Cell) {
+  if (mode.value === 'mounts') {
+    store.toggle(cell);
+    return;
+  }
+  const part = layout.value.parts.find(
+    (p) => cell.x >= p.x && cell.x < p.x + p.w && cell.y >= p.y && cell.y < p.y + p.h,
+  );
+  if (!part) return;
+  notice.value = isEditable(layout.value, part) ? '' : "Corners and mounts can't be edited.";
+  if (notice.value) return;
+  const key = rectKey(part);
+  const rest = selection.value.filter((r) => rectKey(r) !== key);
+  selection.value =
+    rest.length < selection.value.length ? rest : [...selection.value, toRect(part)];
+}
 const title = computed(
   () => `Pegboard ${layout.value.spec.cols * G} × ${layout.value.spec.rows * G} mm`,
 );
@@ -65,7 +88,27 @@ onMounted(() => (document.title = 'SKÅDIS modular board designer'));
     </aside>
     <main class="board">
       <h1 class="print-only">{{ title }}</h1>
-      <BoardCanvas :layout="layout" :codes="codes" @toggle="store.toggle" />
+      <BoardCanvas
+        :layout="layout"
+        :codes="codes"
+        :mode="mode"
+        :selection="selection"
+        :locked="design.locked"
+        @cell="onCell"
+        @mode="mode = $event"
+      >
+        <EditBar
+          v-if="mode === 'parts'"
+          :layout="layout"
+          :selection="selection"
+          :locked="design.locked"
+          :edited="edited"
+          @merge="store.merge(selection)"
+          @split="store.split(selection[0]!, $event)"
+          @lock="store.toggleLock(selection)"
+          @clear="store.clearEdits"
+        />
+      </BoardCanvas>
     </main>
     <section class="bom">
       <BomPanel :bom="bom" :codes="codes" :title="title" />

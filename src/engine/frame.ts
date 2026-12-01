@@ -2,11 +2,20 @@ import { cornerPlacement, findPart } from './parts';
 import { createSplitter } from './split';
 import type { BoardSpec, CataloguePart, Cell, PlacedPart } from './types';
 
-/** Corners and edge pieces. Mount cells are left open; they also split the edge runs. */
-export function buildFrame(spec: BoardSpec, catalogue: CataloguePart[]): PlacedPart[] {
+/** Corners and edge pieces. Mounts and fixed pieces are left open; they also split the edge runs. */
+export function buildFrame(
+  spec: BoardSpec,
+  catalogue: CataloguePart[],
+  fixed: PlacedPart[] = [],
+): PlacedPart[] {
   const { cols, rows, prefer } = spec;
   const mounts = new Set(spec.mounts.map((m) => `${m.x},${m.y}`));
   const isMount = (c: Cell) => mounts.has(`${c.x},${c.y}`);
+  const taken = new Set(mounts);
+  for (const p of fixed)
+    for (let y = p.y; y < p.y + p.h; y++)
+      for (let x = p.x; x < p.x + p.w; x++) taken.add(`${x},${y}`);
+  const isTaken = (c: Cell) => taken.has(`${c.x},${c.y}`);
   const parts: PlacedPart[] = [];
 
   for (const y of [0, rows - 1]) {
@@ -31,7 +40,7 @@ export function buildFrame(spec: BoardSpec, catalogue: CataloguePart[]): PlacedP
 
     let start = 1;
     for (let i = 1; i <= end; i++) {
-      if (i < end && !isMount(cellAt(i))) continue;
+      if (i < end && !isTaken(cellAt(i))) continue;
       const pieces = splitter.split(i - start);
       // Opposite edges run in reverse order so their seams don't line up.
       if (far) pieces.reverse();

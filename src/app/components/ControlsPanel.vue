@@ -80,7 +80,7 @@ const value = (event: Event) => (event.target as HTMLSelectElement).value;
         <option v-for="[id, label] in mountModes" :key="id" :value="id">{{ label }}</option>
       </select>
     </label>
-    <p class="muted">Click a cell on the board to add or remove a mount.</p>
+    <p class="muted">Choose Edit mounts and click a cell to add or remove one.</p>
 
     <label>
       Largest gap between mounts (mm)
@@ -103,7 +103,7 @@ const value = (event: Event) => (event.target as HTMLSelectElement).value;
     </label>
 
     <button type="button" @click="store.shuffle">Shuffle layout</button>
-    <p class="muted">Seed {{ design.seed }}</p>
+    <p class="muted">Seed {{ design.seed }}. Locked parts stay where they are.</p>
   </form>
 </template>
 

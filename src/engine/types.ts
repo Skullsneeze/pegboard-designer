@@ -55,6 +55,12 @@ export interface Cell {
   y: number;
 }
 
+/** An area in cells. */
+export interface Rect extends Cell {
+  w: number;
+  h: number;
+}
+
 export type Preference = 'fewest-parts' | 'standard-only' | 'mini-only';
 
 export interface BoardSpec {
@@ -63,14 +69,12 @@ export interface BoardSpec {
   mounts: Cell[];
   prefer: Preference;
   seed?: number;
+  /** Field and edge parts to use as they are; the rest is filled in around them. */
+  pieces?: Rect[];
 }
 
-export interface PlacedPart {
+export interface PlacedPart extends Rect {
   partId: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
   /** Turned 180° against the catalogue orientation. */
   rotated: boolean;
 }

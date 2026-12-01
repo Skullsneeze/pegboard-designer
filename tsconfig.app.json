@@ -5,6 +5,7 @@
   "exclude": [
     "src/cli",
     "src/engine/**/*.test.ts",
+    "src/**/*.test-helper.ts",
     "src/catalogue/**/*.test.ts",
     "src/threemf/**/*.test.ts"
   ]

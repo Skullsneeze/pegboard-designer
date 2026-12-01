@@ -1,4 +1,5 @@
 import { placeConnectors } from './connectors';
+import { pieceFor, usablePieces } from './edit';
 import { buildFrame } from './frame';
 import { LayoutError, validateSpec } from './grid';
 import { buildMounts } from './mounts';
@@ -8,6 +9,7 @@ import { greedyTiler, type Tiler } from './tiler';
 import type { BoardSpec, CataloguePart, Layout, Warning } from './types';
 
 export * from './bom';
+export * from './edit';
 export * from './grid';
 export * from './mounts';
 export * from './types';
@@ -35,8 +37,13 @@ export function generateLayout(
     return part;
   };
 
+  const wanted = spec.pieces ?? [];
+  if (usablePieces(wanted, spec, catalogue).length !== wanted.length)
+    throw new LayoutError(['Some fixed parts overlap or don’t fit the board']);
+  const pieces = wanted.map((rect) => pieceFor(rect, spec, catalogue)!);
+
   const mounts = buildMounts(spec, catalogue);
-  const fixed = [...buildFrame(spec, catalogue), ...mounts.parts];
+  const fixed = [...buildFrame(spec, catalogue, pieces), ...mounts.parts, ...pieces];
   const tile = options.tiler ?? greedyTiler;
   // ASSUMPTION(Q7): the 40 mm grid keeps the slot pattern continuous, so any offset is allowed.
   const field = tile(

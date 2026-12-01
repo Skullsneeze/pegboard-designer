@@ -1,15 +1,21 @@
 import { describe, expect, it, vi } from 'vitest';
 import { effectScope, nextTick } from 'vue';
-import { validateSpec } from '../../engine';
+import { catalogue } from '../../catalogue';
+import { generateLayout, rectKey, toRect, validateSpec } from '../../engine';
 import {
   activeMounts,
+  clearEdits,
   defaultDesign,
   designFromHash,
   designFromJson,
   designToHash,
   designToJson,
   designToSpec,
+  mergeParts,
   parseDesign,
+  relayout,
+  splitPart,
+  toggleLock,
   toggleMount,
   withMountMode,
   withSize,
@@ -98,6 +104,78 @@ describe('mounts', () => {
     const tiny = withSize(toggleMount(start, { x: 12, y: 8 }).design, 120, 120);
     expect(tiny.customMounts).toHaveLength(4);
     expect(validateSpec(designToSpec(tiny))).toEqual([]);
+  });
+});
+
+describe('manual edits', () => {
+  const start = defaultDesign();
+  const layoutOf = (d: Design) => generateLayout(designToSpec(d), catalogue);
+  const layout = layoutOf(start);
+  const part = layout.parts.find((p) => p.w === 6 && p.h === 5 && p.x > 0)!;
+  const rects = (d: Design) => layoutOf(d).parts.map(rectKey).sort();
+
+  it('splits one part, leaves the rest, and merges back', () => {
+    const split = splitPart(start, layout, part, { direction: 'vertical', at: 2 }).design;
+    const others = rects(start).filter((k) => k !== rectKey(part));
+    expect(rects(split)).toHaveLength(others.length + 2);
+    expect(rects(split)).toEqual(expect.arrayContaining(others));
+    const merged = mergeParts(split, layoutOf(split), split.locked).design;
+    expect(rects(merged)).toEqual(rects(start));
+    expect(merged.locked).toEqual([toRect(part)]);
+    expect(rects(clearEdits(split))).toEqual(rects(start));
+  });
+
+  it('refuses impossible edits without changing anything', () => {
+    const bad = splitPart(start, layout, part, { direction: 'vertical', at: 6 });
+    expect(bad.issue).toBeTruthy();
+    expect(bad.design).toBe(start);
+    expect(mergeParts(start, layout, [part]).issue).toBeTruthy();
+  });
+
+  it('keeps locked parts through shuffles and drops those that stop fitting', () => {
+    const split = splitPart(start, layout, part, { direction: 'horizontal', at: 1 }).design;
+    for (const seed of [2, 3, 4]) {
+      const shuffled = relayout({ ...split, seed });
+      expect(shuffled.frozen).toEqual([]);
+      expect(rects(shuffled)).toEqual(expect.arrayContaining(split.locked.map(rectKey)));
+    }
+    expect(withSize(split, 120, 120).locked).toEqual([]);
+    const onTop = toggleMount(split, { x: part.x + 2, y: part.y + 2 }).design;
+    expect(onTop.locked).toHaveLength(1);
+  });
+
+  it('locks and unlocks in place', () => {
+    const locked = toggleLock(start, layout, [part]);
+    expect(locked.locked).toEqual([toRect(part)]);
+    const unlocked = toggleLock(locked, layoutOf(locked), [part]);
+    expect(unlocked.locked).toEqual([]);
+    expect(rects(unlocked)).toEqual(rects(start));
+  });
+
+  it('round-trips, stays short enough to share, and reads older files', () => {
+    const big = { ...start, widthMm: 2400, heightMm: 2400, mountMode: 'auto' as const };
+    const bigLayout = layoutOf(big);
+    const edited = toggleLock(big, bigLayout, [
+      bigLayout.parts.find((p) => p.w === 6 && p.h === 6)!,
+    ]);
+    expect(designFromHash(designToHash(edited))).toEqual(edited);
+    expect(designFromJson(designToJson(edited))).toEqual(edited);
+    expect(designToHash(edited).length).toBeLessThan(4000);
+    const old = JSON.parse(designToJson(start)) as Record<string, unknown>;
+    delete old.locked;
+    delete old.frozen;
+    expect(parseDesign(old)).toEqual(start);
+    expect(parseDesign({ ...old, locked: [[1, 1, 2]] })).toBeNull();
+    expect(
+      parseDesign({
+        ...old,
+        locked: [
+          [0, 0, 5, 5],
+          [1, 1, 2, 2],
+          [2, 2, 2, 2],
+        ],
+      })!.locked,
+    ).toEqual([{ x: 1, y: 1, w: 2, h: 2 }]);
   });
 });
 
